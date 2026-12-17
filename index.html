@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en" data-mood="dusk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffd6e5" />
+  <title>goodnight desonggg</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ambient soft pastel blobs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- hug warm aura overlay -->
+  <div class="hug-aura" id="hug-aura" aria-hidden="true"></div>
+
+  <!-- dynamic particles, shooting stars, notes & touch ripples -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <main class="phone-shell">
+    <!-- 1. spotify glassmorphism music player (paling awal) -->
+    <section class="player-card glass-panel" id="player-card" aria-label="music player">
+      <div class="player-topbar">
+        <div class="spotify-badge">
+          <svg class="spotify-waves" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10.5" fill="currentColor" opacity="0.16" />
+            <path d="M7.2 10.1c3.2-.9 6.8-.7 9.6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" />
+            <path d="M8.1 13c2.5-.7 5.4-.5 7.7.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" />
+            <path d="M9.1 15.7c1.8-.4 3.9-.3 5.5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none" />
+          </svg>
+          <span class="player-status" id="player-status">tap play</span>
+        </div>
+
+        <div class="equalizer" id="equalizer" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="track-row">
+        <div class="cover-wrap" id="cover-wrap">
+          <div class="vinyl-disc" aria-hidden="true">
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-center"></div>
+          </div>
+          <img class="album-cover" src="assets/cover.jpg" alt="love by wave to earth cover" />
+        </div>
+
+        <div class="track-meta">
+          <h1 class="track-title">love.</h1>
+          <p class="track-artist">wave to earth</p>
+        </div>
+
+        <button class="icon-btn like-btn" id="like-btn" type="button" aria-label="like song" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="heart-path" d="M12 20.4s-6.8-4.3-8.9-8.1C1.4 9.2 3.1 5.4 6.7 5.1c2-.2 3.8.9 5.3 2.7 1.5-1.8 3.3-2.9 5.3-2.7 3.6.3 5.3 4.1 3.6 7.2-2.1 3.8-8.9 8.1-8.9 8.1z" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar" role="slider" tabindex="0" aria-label="song progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-thumb" id="progress-thumb"></div>
+        </div>
+        <div class="time-row">
+          <span id="time-current">0:00</span>
+          <span id="time-total">0:00</span>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <button class="ctrl-btn ctrl-sm" id="shuffle-btn" type="button" aria-label="sparkle burst">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button class="ctrl-btn" id="prev-btn" type="button" aria-label="restart song">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M18 6.5L9.5 12 18 17.5V6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button class="play-btn" id="play-btn" type="button" aria-label="play or pause">
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8.5 6.2c0-.9 1-1.5 1.8-1l9.2 5.8c.7.4.7 1.5 0 2l-9.2 5.8c-.8.5-1.8-.1-1.8-1V6.2z" fill="currentColor" />
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="7" y="5.5" width="3.6" height="13" rx="1.6" fill="currentColor" />
+            <rect x="13.4" y="5.5" width="3.6" height="13" rx="1.6" fill="currentColor" />
+          </svg>
+        </button>
+
+        <button class="ctrl-btn" id="next-btn" type="button" aria-label="make a shooting star">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M6 6.5L14.5 12 6 17.5V6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button class="ctrl-btn ctrl-sm is-active" id="repeat-btn" type="button" aria-label="toggle repeat" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M3 11V9a4 4 0 0 1 4-4h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            <path d="M7 22l-4-4 4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M21 13v2a4 4 0 0 1-4 4H3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+          </svg>
+          <span class="active-dot"></span>
+        </button>
+      </div>
+
+      <audio id="bg-audio" src="assets/love.mp3" preload="metadata" loop></audio>
+    </section>
+
+    <!-- 2. interactive dreamy goodnight sky stage -->
+    <section class="sky-stage glass-panel" id="sky-stage" aria-label="goodnight sky scene">
+      <!-- static twinkling svg starfield -->
+      <svg class="starfield-svg" viewBox="0 0 380 220" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff8e8" stop-opacity="1" />
+            <stop offset="100%" stop-color="#ffd6e5" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <!-- soft glowing dots -->
+        <circle class="twinkle t1" cx="34" cy="42" r="2.2" fill="#fff7e6" />
+        <circle class="twinkle t2" cx="88" cy="24" r="1.8" fill="#ffe5f0" />
+        <circle class="twinkle t3" cx="148" cy="46" r="2.4" fill="#fff7e6" />
+        <circle class="twinkle t4" cx="210" cy="28" r="1.7" fill="#fff0f6" />
+        <circle class="twinkle t5" cx="268" cy="54" r="2.1" fill="#fff7e6" />
+        <circle class="twinkle t2" cx="342" cy="78" r="1.9" fill="#ffe5f0" />
+        <circle class="twinkle t4" cx="56" cy="96" r="1.8" fill="#fff7e6" />
+        <circle class="twinkle t1" cx="122" cy="112" r="1.5" fill="#fff0f6" />
+        <circle class="twinkle t3" cx="242" cy="108" r="2.0" fill="#fff7e6" />
+        <circle class="twinkle t5" cx="305" cy="126" r="1.6" fill="#ffe5f0" />
+
+        <!-- 4-point cute sparkle stars -->
+        <path class="sparkle s1" d="M62 56 Q62 64 54 64 Q62 64 62 72 Q62 64 70 64 Q62 64 62 56Z" fill="#fff8eb" />
+        <path class="sparkle s2" d="M180 18 Q180 25 173 25 Q180 25 180 32 Q180 25 187 25 Q180 25 180 18Z" fill="#fff8eb" />
+        <path class="sparkle s3" d="M255 82 Q255 89 248 89 Q255 89 255 96 Q255 89 262 89 Q255 89 255 82Z" fill="#ffe9f3" />
+        <path class="sparkle s4" d="M104 76 Q104 81 99 81 Q104 81 104 86 Q104 81 109 81 Q104 81 104 76Z" fill="#fff8eb" />
+      </svg>
+
+      <!-- dangling stars on left -->
+      <div class="dangling-stars" aria-hidden="true">
+        <div class="hang-string string-a">
+          <svg viewBox="0 0 28 28" class="mini-hang-star">
+            <path d="M14 2l3.1 6.8 7.4.9-5.5 5.1 1.4 7.3L14 18.5l-6.4 3.6L9 14.8 3.5 9.7l7.4-.9z" fill="#fff1d0" stroke="#ffd2e2" stroke-width="1.4" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="hang-string string-b">
+          <svg viewBox="0 0 22 22" class="mini-hang-star">
+            <path d="M11 2l2.4 5.2 5.7.7-4.2 3.9 1.1 5.6L11 14.6l-5 2.8 1.1-5.6L2.9 7.9l5.7-.7z" fill="#ffe3ee" stroke="#fff7e6" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- interactive hanging crescent moon (toggles cozy nightlight mode) -->
+      <button class="moon-cord-btn" id="moon-btn" type="button" aria-label="tap moon to dim lights">
+        <span class="cord-line" aria-hidden="true"></span>
+        <span class="moon-halo" aria-hidden="true"></span>
+        <svg class="moon-svg" viewBox="0 0 90 90" aria-hidden="true">
+          <defs>
+            <linearGradient id="moonGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+              <stop offset="0%" stop-color="#fff9e8" />
+              <stop offset="100%" stop-color="#ffdce9" />
+            </linearGradient>
+          </defs>
+          <path d="M58 14a30 30 0 1 0 20 50.5A24 24 0 0 1 58 14z" fill="url(#moonGrad)" stroke="#ffedf4" stroke-width="2" stroke-linejoin="round" />
+          <!-- cute sleepy closed eye & blush -->
+          <path d="M35 45c2.2 2.4 5.8 2.4 8 0" fill="none" stroke="#8a566f" stroke-width="2.1" stroke-linecap="round" />
+          <ellipse cx="44.5" cy="51.5" rx="3.4" ry="2" fill="#ffa8c5" opacity="0.7" />
+        </svg>
+        <span class="tiny-pill moon-hint" id="moon-hint">tap moon</span>
+      </button>
+
+      <!-- drifting & tappable pastel clouds -->
+      <button class="cloud-btn cloud-back" type="button" aria-label="fluffy cloud">
+        <svg viewBox="0 0 140 70" aria-hidden="true">
+          <path d="M26 56h86a18 18 0 0 0 2-35.8A26 26 0 0 0 64 14a22 22 0 0 0-38 14.5A15 15 0 0 0 26 56z" fill="rgba(255, 245, 249, 0.62)" />
+        </svg>
+      </button>
+
+      <button class="cloud-btn cloud-front" type="button" aria-label="fluffy cloud">
+        <svg viewBox="0 0 150 75" aria-hidden="true">
+          <path d="M28 60h92a19 19 0 0 0 3-37.7A27 27 0 0 0 70 15a23 23 0 0 0-41 15A16 16 0 0 0 28 60z" fill="rgba(255, 249, 252, 0.78)" />
+        </svg>
+      </button>
+
+      <!-- cozy centerpiece: sleepy pastel bunny curled on a cloud pillow -->
+      <button class="plush-btn" id="plush-btn" type="button" aria-label="boop sleepy bunny">
+        <div class="zzz-float" aria-hidden="true">
+          <span>z</span>
+          <span>z</span>
+          <span>z</span>
+        </div>
+
+        <svg class="plush-svg" viewBox="0 0 190 140" aria-hidden="true">
+          <defs>
+            <linearGradient id="pillowCloud" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.94" />
+              <stop offset="100%" stop-color="#ffdce9" stop-opacity="0.92" />
+            </linearGradient>
+            <linearGradient id="bunnyBody" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fff8fb" />
+              <stop offset="100%" stop-color="#ffe2ee" />
+            </linearGradient>
+          </defs>
+
+          <!-- soft ground glow -->
+          <ellipse cx="95" cy="122" rx="68" ry="11" fill="#e59bb8" opacity="0.22" />
+
+          <!-- fluffy cloud pillow -->
+          <path d="M35 112h120a18 18 0 0 0 2-35.8A24 24 0 0 0 112 68a25 25 0 0 0-45 2A19 19 0 0 0 35 112z" fill="url(#pillowCloud)" stroke="#fff4f8" stroke-width="2" />
+
+          <!-- bunny body & head group (animated breathing) -->
+          <g class="bunny-group">
+            <!-- floppy ears -->
+            <ellipse class="bunny-ear-l" cx="72" cy="40" rx="10" ry="22" transform="rotate(-24 72 40)" fill="url(#bunnyBody)" stroke="#f6c7da" stroke-width="1.8" />
+            <ellipse class="bunny-ear-l-inner" cx="72" cy="41" rx="5" ry="13" transform="rotate(-24 72 41)" fill="#ffb9d2" opacity="0.72" />
+
+            <ellipse class="bunny-ear-r" cx="113" cy="40" rx="10" ry="22" transform="rotate(24 113 40)" fill="url(#bunnyBody)" stroke="#f6c7da" stroke-width="1.8" />
+            <ellipse class="bunny-ear-r-inner" cx="113" cy="41" rx="5" ry="13" transform="rotate(24 113 41)" fill="#ffb9d2" opacity="0.72" />
+
+            <!-- round cozy body -->
+            <ellipse cx="95" cy="88" rx="34" ry="23" fill="url(#bunnyBody)" stroke="#f6c7da" stroke-width="1.8" />
+
+            <!-- tiny pastel blanket draped over body -->
+            <path d="M64 89c8-8 24-11 38-8 13 3 22 9 25 16-8 9-22 13-36 13-15 0-25-5-27-21z" fill="#ffb8d2" opacity="0.88" stroke="#ffdce9" stroke-width="1.6" />
+            <circle cx="88" cy="96" r="2.2" fill="#fff7fa" opacity="0.85" />
+            <circle cx="105" cy="99" r="1.8" fill="#fff7fa" opacity="0.85" />
+
+            <!-- round head -->
+            <ellipse cx="93" cy="64" rx="28" ry="22" fill="url(#bunnyBody)" stroke="#f6c7da" stroke-width="1.8" />
+
+            <!-- closed sleepy eyes -->
+            <path d="M77 63c2.4 3 6.2 3 8.6 0" fill="none" stroke="#7d4c63" stroke-width="2.1" stroke-linecap="round" />
+            <path d="M100 63c2.4 3 6.2 3 8.6 0" fill="none" stroke="#7d4c63" stroke-width="2.1" stroke-linecap="round" />
+
+            <!-- rosy cheeks -->
+            <ellipse class="cheek" cx="73" cy="68.5" rx="5" ry="2.8" fill="#ff9cbd" opacity="0.68" />
+            <ellipse class="cheek" cx="112" cy="68.5" rx="5" ry="2.8" fill="#ff9cbd" opacity="0.68" />
+
+            <!-- tiny bunny nose & :3 mouth -->
+            <ellipse cx="92.8" cy="67" rx="2.4" ry="1.7" fill="#f58eb3" />
+            <path d="M89.2 70.5c1.5 1.8 3.6 1.5 3.6-.3 0 1.8 2.1 2.1 3.6.3" fill="none" stroke="#7d4c63" stroke-width="1.7" stroke-linecap="round" />
+
+            <!-- tiny paw resting on pillow -->
+            <ellipse cx="75" cy="87" rx="7" ry="4.8" fill="#fff8fb" stroke="#f6c7da" stroke-width="1.5" />
+          </g>
+        </svg>
+      </button>
+
+      <!-- subtle ambient tap hint -->
+      <span class="sky-whisper" id="sky-whisper">tap sky for stars</span>
+    </section>
+
+    <!-- 3. sweet minimal messages & interactive gifts -->
+    <section class="notes-area" aria-label="goodnight notes">
+      <!-- required message 1 (visible on load with gentle entrance) -->
+      <article class="note-card glass-panel is-revealed" id="note-1">
+        <span class="note-star" aria-hidden="true">✦</span>
+        <p class="note-text">goodnight desonggg, sleep well n have a nice dream yaaw :3</p>
+      </article>
+
+      <!-- revealed message 2 (unlocked via envelope) -->
+      <article class="note-card glass-panel is-hidden" id="note-2" aria-live="polite">
+        <span class="note-star" aria-hidden="true">♡</span>
+        <p class="note-text">thanks for being my temen iduup.</p>
+      </article>
+
+      <!-- revealed message 3 (unlocked via hug) -->
+      <article class="note-card glass-panel is-hidden" id="note-3" aria-live="polite">
+        <span class="note-star" aria-hidden="true">✿</span>
+        <p class="note-text">love u sm, girl</p>
+      </article>
+
+      <!-- interactive gift / hug dock -->
+      <div class="actions-dock" id="actions-dock">
+        <!-- interactive sealed envelope -->
+        <button class="action-tile glass-panel" id="envelope-btn" type="button" aria-label="open little note">
+          <div class="envelope-scene" aria-hidden="true">
+            <svg class="envelope-svg" viewBox="0 0 88 68">
+              <!-- envelope back -->
+              <rect x="8" y="18" width="72" height="44" rx="9" fill="#ffe9f1" stroke="#fff7fa" stroke-width="2" />
+              <!-- little letter peeking out when open -->
+              <g class="letter-slip">
+                <rect x="16" y="10" width="56" height="36" rx="6" fill="#ffffff" stroke="#ffd2e3" stroke-width="1.6" />
+                <path d="M27 22h34M31 29h26" stroke="#f7b2cb" stroke-width="2.4" stroke-linecap="round" />
+              </g>
+              <!-- envelope front pockets -->
+              <path d="M8 24l36 22 36-22v30a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8V24z" fill="#ffd4e5" stroke="#fff7fa" stroke-width="1.8" stroke-linejoin="round" />
+              <!-- top flap -->
+              <path class="env-flap" d="M8 23c0-3 2.5-5 5.5-5h61c3 0 5.5 2 5.5 5L44 45 8 23z" fill="#ffc4dc" stroke="#fff7fa" stroke-width="1.8" stroke-linejoin="round" />
+              <!-- tiny heart seal -->
+              <path class="env-seal" d="M44 47.5s-5.4-3.4-7.1-6.4c-1.3-2.4.1-5.4 3-5.6 1.6-.1 3 .7 4.1 2.1 1.1-1.4 2.5-2.2 4.1-2.1 2.9.2 4.3 3.2 3 5.6-1.7 3-7.1 6.4-7.1 6.4z" fill="#ff7aa8" />
+            </svg>
+          </div>
+          <span class="action-label" id="envelope-label">open note</span>
+        </button>
+
+        <!-- interactive warm hug orb -->
+        <button class="action-tile glass-panel" id="hug-btn" type="button" aria-label="tap or hold for a warm hug">
+          <div class="hug-orb" aria-hidden="true">
+            <svg class="hug-ring" viewBox="0 0 72 72">
+              <circle class="ring-bg" cx="36" cy="36" r="29" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="4" />
+              <circle class="ring-fg" id="hug-ring-fg" cx="36" cy="36" r="29" fill="none" stroke="#ff7aa8" stroke-width="4" stroke-linecap="round" />
+            </svg>
+            <svg class="hug-heart" viewBox="0 0 36 36">
+              <path d="M18 30s-9.6-6-12.6-11.5C3 14.1 5.4 8.7 10.5 8.3c2.8-.2 5.4 1.3 7.5 3.8 2.1-2.5 4.7-4 7.5-3.8 5.1.4 7.5 5.8 5.1 10.2C27.6 24 18 30 18 30z" fill="#ff82ad" stroke="#fff5f8" stroke-width="1.6" />
+            </svg>
+          </div>
+          <span class="action-label" id="hug-label">hold hug</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
