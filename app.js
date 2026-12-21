@@ -26,12 +26,17 @@
   const lyricsTrack = document.getElementById('lyrics-track');
 
   // scene elements
-  const skyStage = document.getElementById('sky-stage');
+  const meadowStage = document.getElementById('meadow-stage');
   const moonBtn = document.getElementById('moon-btn');
-  const beeSwingBtn = document.getElementById('bee-swing-btn');
-  const miniBeeBtn = document.getElementById('mini-bee-btn');
-  const honeyFlowerBtn = document.getElementById('honey-flower-btn');
+  const planeBtn = document.getElementById('plane-btn');
+  const glueDuoBtn = document.getElementById('glue-duo-btn');
+  const daisyBtn = document.getElementById('daisy-btn');
   const cloudBtns = Array.from(document.querySelectorAll('.cloud-btn'));
+
+  // polaroid deck elements
+  const polaroidDeck = document.getElementById('polaroid-deck');
+  const polaroidCards = Array.from(document.querySelectorAll('.polaroid-card'));
+  const polaroidDots = Array.from(document.querySelectorAll('#polaroid-dots .pdot'));
 
   // gift / message elements
   const envelopeBtn = document.getElementById('envelope-btn');
@@ -40,22 +45,23 @@
   const hugRingFg = document.getElementById('hug-ring-fg');
   const hugAura = document.getElementById('hug-aura');
   const note2 = document.getElementById('note-2');
-  const note3 = document.getElementById('note-3');
 
   // canvas fx
   const canvas = document.getElementById('fx-canvas');
   const ctx = canvas.getContext('2d');
 
   // ================================
-  // exact synced lyrics for uploaded clip (26.78s)
+  // exact synced lyrics for uploaded glue song clip (33.92s)
   // ================================
   const LYRICS = [
-    { time: 0.0, text: "But even when I'm quiet" },
-    { time: 3.6, text: "I love you, baby, I promise" },
-    { time: 7.12, text: "And I hope I never see" },
-    { time: 9.52, text: "What your face looks like going" },
-    { time: 13.62, text: "A face that I swear that I could spend my whole life knowing" },
-    { time: 20.52, text: "Here's to hoping" },
+    { time: 0.0, dots: true, text: '' },
+    { time: 13.45, text: 'Finding the right words' },
+    { time: 16.4, text: 'To use for this song' },
+    { time: 19.75, text: 'I have you in mind' },
+    { time: 21.9, text: "So it won't take so long" },
+    { time: 26.1, text: "Never thought I'd find you" },
+    { time: 27.72, text: "But you're here" },
+    { time: 28.8, text: 'And so I love you', finale: true },
   ];
 
   const lyricEls = [];
@@ -69,13 +75,21 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'lyric-line';
-      btn.textContent = item.text;
       btn.dataset.index = String(idx);
       btn.setAttribute('aria-label', `jump to lyric ${idx + 1}`);
 
+      if (item.dots) {
+        const dots = document.createElement('span');
+        dots.className = 'lyric-dots';
+        dots.innerHTML = '<span></span><span></span><span></span>';
+        btn.appendChild(dots);
+      } else {
+        btn.textContent = item.text;
+      }
+
       btn.addEventListener('click', (e) => {
         const rect = btn.getBoundingClientRect();
-        spawnBurst(e.clientX || rect.left + 40, e.clientY || rect.top + 12, 'honey', 8);
+        spawnBurst(e.clientX || rect.left + 40, e.clientY || rect.top + 12, 'sky', 8);
         audio.currentTime = item.time + 0.02;
         updateProgressUI();
         syncLyrics(audio.currentTime, true);
@@ -114,12 +128,14 @@
     activeLyricIdx = nextIdx;
 
     lyricEls.forEach((el, idx) => {
-      el.classList.remove('is-active', 'is-past', 'is-far');
+      el.classList.remove('is-active', 'is-past', 'is-next-1', 'is-far');
       if (idx === activeLyricIdx) {
         el.classList.add('is-active');
       } else if (idx < activeLyricIdx) {
         el.classList.add('is-past');
-      } else if (idx - activeLyricIdx >= 2) {
+      } else if (idx - activeLyricIdx === 1) {
+        el.classList.add('is-next-1');
+      } else {
         el.classList.add('is-far');
       }
     });
@@ -127,13 +143,64 @@
     centerLyricAt(activeLyricIdx);
 
     if (changed && !audio.paused) {
-      const activeEl = lyricEls[activeLyricIdx];
-      if (activeEl) {
-        const rect = lyricsViewport.getBoundingClientRect();
-        spawnBurst(rect.right - 28, rect.top + rect.height * 0.42, 'honey', 4);
+      const rect = lyricsViewport.getBoundingClientRect();
+      if (LYRICS[activeLyricIdx].finale) {
+        spawnBurst(rect.left + rect.width * 0.55, rect.top + rect.height * 0.42, 'heart', 12);
+        celebrateDuo(2200);
+      } else if (!LYRICS[activeLyricIdx].dots) {
+        spawnBurst(rect.right - 26, rect.top + rect.height * 0.42, 'sky', 5);
       }
     }
   }
+
+  // ================================
+  // polaroid scrapbook flipper
+  // ================================
+  let topCardIdx = 0;
+  let isFlippingCard = false;
+
+  function applyPolaroidOrder() {
+    polaroidCards.forEach((card, i) => {
+      const order = (i - topCardIdx + polaroidCards.length) % polaroidCards.length;
+      card.setAttribute('data-order', String(order));
+    });
+    polaroidDots.forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === topCardIdx);
+    });
+  }
+
+  function flipPolaroid(e) {
+    if (e) e.stopPropagation();
+    if (isFlippingCard) return;
+    isFlippingCard = true;
+
+    const currentCard = polaroidCards[topCardIdx];
+    currentCard.classList.add('is-flipping');
+
+    const c = getCenter(polaroidDeck);
+    spawnBurst(c.x, c.y - 10, 'heart', 7);
+    spawnBurst(c.x, c.y, 'sky', 6);
+    celebrateDuo(900);
+
+    window.setTimeout(() => {
+      currentCard.classList.remove('is-flipping');
+      topCardIdx = (topCardIdx + 1) % polaroidCards.length;
+      applyPolaroidOrder();
+      isFlippingCard = false;
+    }, 320);
+  }
+
+  polaroidDeck.addEventListener('click', flipPolaroid);
+  polaroidDots.forEach((dot, i) => {
+    dot.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (i === topCardIdx) return;
+      topCardIdx = i;
+      applyPolaroidOrder();
+      const c = getCenter(polaroidDeck);
+      spawnBurst(c.x, c.y, 'sky', 6);
+    });
+  });
 
   // ================================
   // canvas particle & fx engine
@@ -166,10 +233,10 @@
         x: Math.random() * viewW,
         y: Math.random() * viewH,
         r: 1.4 + Math.random() * 2.4,
-        vy: -0.18 - Math.random() * 0.25,
+        vy: -0.16 - Math.random() * 0.24,
         vx: (Math.random() - 0.5) * 0.16,
         phase: Math.random() * Math.PI * 2,
-        alpha: 0.26 + Math.random() * 0.45,
+        alpha: 0.28 + Math.random() * 0.44,
         warm: i % 3 === 0,
       });
     }
@@ -183,7 +250,7 @@
     };
   }
 
-  function spawnRipple(x, y, color = 'rgba(255, 245, 224, 0.78)') {
+  function spawnRipple(x, y, color = 'rgba(255, 255, 255, 0.8)') {
     ripples.push({
       x,
       y,
@@ -196,15 +263,15 @@
 
   function spawnBurst(x, y, kind = 'sparkle', count = 12) {
     const palette =
-      kind === 'honey'
-        ? ['#fff9dc', '#ffe296', '#ffbfd8', '#ffffff']
-        : ['#ffffff', '#ffe9f2', '#ff9ec2', '#ff7aa8', '#ffe7a6'];
+      kind === 'sky'
+        ? ['#ffffff', '#c5e8ff', '#fff2ba', '#b3ebc4']
+        : ['#ffffff', '#ff9ec2', '#ffe599', '#99d3ff', '#ff7aa8'];
 
     for (let i = 0; i < count; i += 1) {
       const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
       const speed = kind === 'heart' ? 0.9 + Math.random() * 1.8 : 1.1 + Math.random() * 2.3;
       particles.push({
-        kind: kind === 'honey' ? (i % 3 === 0 ? 'heart' : 'sparkle') : kind,
+        kind: kind === 'sky' ? (i % 4 === 0 ? 'heart' : 'sparkle') : kind,
         x,
         y,
         vx: Math.cos(angle) * speed,
@@ -237,7 +304,7 @@
       decay: 0.0085,
       rot: (Math.random() - 0.5) * 0.3,
       vRot: (Math.random() - 0.5) * 0.015,
-      color: htmlEl.dataset.mood === 'night' ? '#ffe6ad' : '#ff72a3',
+      color: htmlEl.dataset.mood === 'night' ? '#ffe8a8' : '#3d92d9',
     });
   }
 
@@ -249,13 +316,12 @@
       y: sy,
       vx: -4.8 - Math.random() * 2.2,
       vy: 2.3 + Math.random() * 1.4,
-      len: 56 + Math.random() * 28,
       alpha: 1,
     });
   }
 
   function spawnHeartShower(count = 18) {
-    const palette = ['#ff85b1', '#ffb3cf', '#ffe1ec', '#ffe196', '#fff3f7'];
+    const palette = ['#ff8db5', '#ffb3cf', '#98d2ff', '#ffe28e', '#ffffff'];
     for (let i = 0; i < count; i += 1) {
       particles.push({
         kind: i % 4 === 0 ? 'sparkle' : 'heart',
@@ -315,11 +381,11 @@
   let lastNoteTick = 0;
   let celebrateTimer = 0;
 
-  function celebrateBee(duration = 1600) {
-    skyStage.classList.add('is-celebrating');
+  function celebrateDuo(duration = 1600) {
+    meadowStage.classList.add('is-celebrating');
     window.clearTimeout(celebrateTimer);
     celebrateTimer = window.setTimeout(() => {
-      skyStage.classList.remove('is-celebrating');
+      meadowStage.classList.remove('is-celebrating');
     }, duration);
   }
 
@@ -362,7 +428,7 @@
 
   function setPlayingState(playing) {
     playerCard.classList.toggle('is-playing', playing);
-    skyStage.classList.toggle('is-jamming', playing);
+    meadowStage.classList.toggle('is-jamming', playing);
   }
 
   async function startPlayback() {
@@ -374,8 +440,8 @@
       await audio.play();
       setPlayingState(true);
       const c = getCenter(playBtn);
-      spawnRipple(c.x, c.y, 'rgba(255, 160, 198, 0.75)');
-      spawnBurst(c.x, c.y, 'honey', 8);
+      spawnRipple(c.x, c.y, 'rgba(130, 196, 248, 0.78)');
+      spawnBurst(c.x, c.y, 'sky', 8);
     } catch {
       setPlayingState(false);
     }
@@ -407,26 +473,22 @@
     updateProgressUI();
     syncLyrics(0, true);
     const c = getCenter(prevBtn);
-    spawnBurst(c.x, c.y, 'honey', 6);
+    spawnBurst(c.x, c.y, 'sky', 6);
     if (audio.paused) {
       startPlayback();
     }
   });
 
   nextBtn.addEventListener('click', () => {
-    const skyRect = skyStage.getBoundingClientRect();
-    spawnShootingStar(skyRect.right - 30, skyRect.top + 35);
+    const rect = meadowStage.getBoundingClientRect();
+    spawnShootingStar(rect.right - 28, rect.top + 32);
     const c = getCenter(nextBtn);
-    spawnBurst(c.x, c.y, 'honey', 8);
+    spawnBurst(c.x, c.y, 'sky', 8);
   });
 
   shuffleBtn.addEventListener('click', () => {
     shuffleBtn.classList.toggle('is-active');
-    const c = getCenter(shuffleBtn);
-    spawnBurst(c.x, c.y, 'honey', 10);
-    const skyRect = skyStage.getBoundingClientRect();
-    spawnBurst(skyRect.left + skyRect.width * 0.35, skyRect.top + 70, 'honey', 10);
-    spawnBurst(skyRect.left + skyRect.width * 0.68, skyRect.top + 95, 'sparkle', 10);
+    flipPolaroid();
   });
 
   repeatBtn.addEventListener('click', () => {
@@ -440,7 +502,7 @@
     likeBtn.setAttribute('aria-pressed', String(liked));
     const c = getCenter(likeBtn);
     spawnBurst(c.x, c.y, 'heart', liked ? 10 : 4);
-    if (liked) celebrateBee(1200);
+    if (liked) celebrateDuo(1200);
   });
 
   progressBar.addEventListener('pointerdown', (e) => {
@@ -486,13 +548,11 @@
     syncLyrics(audio.currentTime, true);
   });
   audio.addEventListener('ended', () => {
-    if (!audio.loop) {
-      setPlayingState(false);
-    }
+    if (!audio.loop) setPlayingState(false);
   });
 
   // ================================
-  // sky, lantern moon, honeybee swing & flower events
+  // meadow interactions
   // ================================
   function triggerBounce(el, className, duration = 680) {
     el.classList.remove(className);
@@ -504,46 +564,43 @@
   moonBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     const isNight = htmlEl.dataset.mood === 'night';
-    const nextMood = isNight ? 'dusk' : 'night';
+    const nextMood = isNight ? 'sky' : 'night';
     htmlEl.dataset.mood = nextMood;
 
     if (themeMeta) {
-      themeMeta.setAttribute('content', nextMood === 'night' ? '#3e1f32' : '#ffd9e8');
+      themeMeta.setAttribute('content', nextMood === 'night' ? '#102036' : '#bfe5ff');
     }
 
     triggerBounce(moonBtn, 'is-pulled', 780);
     const c = getCenter(moonBtn);
-    spawnBurst(c.x, c.y, 'honey', 14);
+    spawnBurst(c.x, c.y, 'sky', 14);
     if (nextMood === 'night') {
-      const rect = skyStage.getBoundingClientRect();
-      spawnShootingStar(rect.right - 45, rect.top + 42);
+      const rect = meadowStage.getBoundingClientRect();
+      spawnShootingStar(rect.right - 42, rect.top + 38);
     }
   });
 
-  beeSwingBtn.addEventListener('click', (e) => {
+  planeBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    triggerBounce(beeSwingBtn, 'is-booped', 900);
-    const c = getCenter(beeSwingBtn);
-    spawnBurst(c.x, c.y + 8, 'heart', 9);
-    spawnBurst(c.x, c.y - 10, 'honey', 7);
+    triggerBounce(planeBtn, 'is-swooped', 800);
+    const c = getCenter(planeBtn);
+    spawnBurst(c.x, c.y, 'sky', 10);
+    spawnShootingStar(c.x + 80, Math.max(30, c.y - 20));
   });
 
-  miniBeeBtn.addEventListener('click', (e) => {
+  glueDuoBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    triggerBounce(miniBeeBtn, 'is-zipped', 760);
-    const c = getCenter(miniBeeBtn);
-    spawnBurst(c.x, c.y, 'honey', 10);
-    spawnShootingStar(c.x + 80, Math.max(40, c.y - 25));
+    triggerBounce(glueDuoBtn, 'is-booped', 700);
+    const c = getCenter(glueDuoBtn);
+    spawnBurst(c.x, c.y + 4, 'heart', 10);
+    spawnBurst(c.x, c.y - 10, 'sky', 6);
   });
 
-  honeyFlowerBtn.addEventListener('click', (e) => {
+  daisyBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    const bloomed = honeyFlowerBtn.classList.toggle('is-bloomed');
-    const c = getCenter(honeyFlowerBtn);
-    spawnBurst(c.x + 12, c.y - 14, bloomed ? 'honey' : 'sparkle', 10);
-    if (bloomed) {
-      spawnBurst(c.x + 14, c.y - 18, 'heart', 5);
-    }
+    triggerBounce(daisyBtn, 'is-popped', 600);
+    const c = getCenter(daisyBtn);
+    spawnBurst(c.x, c.y - 8, 'sky', 10);
   });
 
   cloudBtns.forEach((cloud) => {
@@ -551,13 +608,13 @@
       e.stopPropagation();
       triggerBounce(cloud, 'is-puffed', 550);
       const c = getCenter(cloud);
-      spawnBurst(c.x, c.y, 'sparkle', 8);
+      spawnBurst(c.x, c.y, 'sky', 8);
     });
   });
 
-  skyStage.addEventListener('click', (e) => {
+  meadowStage.addEventListener('click', (e) => {
     spawnRipple(e.clientX, e.clientY);
-    spawnBurst(e.clientX, e.clientY, 'honey', 9);
+    spawnBurst(e.clientX, e.clientY, 'sky', 9);
     spawnShootingStar(e.clientX + 55, Math.max(40, e.clientY - 35));
   });
 
@@ -568,9 +625,9 @@
 
   envelopeBtn.addEventListener('click', () => {
     const c = getCenter(envelopeBtn);
-    spawnBurst(c.x, c.y - 8, 'honey', 12);
+    spawnBurst(c.x, c.y - 8, 'sky', 12);
     spawnBurst(c.x, c.y - 12, 'heart', 7);
-    celebrateBee(1600);
+    celebrateDuo(1600);
 
     if (!envelopeOpened) {
       envelopeOpened = true;
@@ -605,14 +662,9 @@
 
     const c = getCenter(hugBtn);
     spawnBurst(c.x, c.y, 'heart', 14);
-    spawnHeartShower(22);
-    celebrateBee(2000);
-
-    if (!hugUnlocked) {
-      hugUnlocked = true;
-      note3.classList.remove('is-hidden');
-      note3.classList.add('is-revealed');
-    }
+    spawnHeartShower(24);
+    celebrateDuo(2000);
+    hugUnlocked = true;
   }
 
   hugBtn.addEventListener('pointerdown', (e) => {
@@ -640,12 +692,12 @@
   wishBtn.addEventListener('click', () => {
     triggerBounce(wishBtn, 'is-shaken', 600);
     const c = getCenter(wishBtn);
-    spawnBurst(c.x, c.y - 16, 'honey', 14);
+    spawnBurst(c.x, c.y - 16, 'sky', 14);
     spawnHeartShower(12);
-    const skyRect = skyStage.getBoundingClientRect();
-    spawnShootingStar(skyRect.right - 26, skyRect.top + 28);
-    spawnShootingStar(skyRect.left + skyRect.width * 0.68, skyRect.top + 48);
-    celebrateBee(1600);
+    const rect = meadowStage.getBoundingClientRect();
+    spawnShootingStar(rect.right - 26, rect.top + 28);
+    spawnShootingStar(rect.left + rect.width * 0.62, rect.top + 48);
+    celebrateDuo(1600);
   });
 
   // ================================
@@ -654,7 +706,6 @@
   function tick(now) {
     ctx.clearRect(0, 0, viewW, viewH);
 
-    // 1. ambient firefly & stardust motes
     const isNight = htmlEl.dataset.mood === 'night';
     for (let i = 0; i < motes.length; i += 1) {
       const m = motes[i];
@@ -666,14 +717,13 @@
       }
       ctx.save();
       ctx.globalAlpha = m.alpha * (0.65 + 0.35 * Math.sin(now * 0.002 + m.phase));
-      ctx.fillStyle = m.warm || isNight ? '#ffecb5' : '#ffffff';
+      ctx.fillStyle = m.warm || isNight ? '#fff0ba' : '#ffffff';
       ctx.beginPath();
       ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
 
-    // 2. equalizer, frame-accurate lyric sync & floating notes while playing
     if (!audio.paused) {
       syncLyrics(audio.currentTime);
 
@@ -692,7 +742,7 @@
         });
       }
 
-      if (now - lastNoteTick > 1350) {
+      if (now - lastNoteTick > 1400) {
         lastNoteTick = now;
         spawnFloatingNote();
       }
@@ -702,22 +752,16 @@
       });
     }
 
-    // 3. hug progress ring step
     if (isHoldingHug && !hugUnlocked) {
       hugProgress = (now - hugAnimStart) / 680;
       setHugRing(hugProgress);
-      if (hugProgress >= 1) {
-        completeHug();
-      }
+      if (hugProgress >= 1) completeHug();
     } else if (autoCompletingHug && !hugUnlocked) {
       hugProgress += 0.055;
       setHugRing(hugProgress);
-      if (hugProgress >= 1) {
-        completeHug();
-      }
+      if (hugProgress >= 1) completeHug();
     }
 
-    // 4. touch ripples
     for (let i = ripples.length - 1; i >= 0; i -= 1) {
       const rp = ripples[i];
       rp.r += 2.1;
@@ -736,7 +780,6 @@
       ctx.restore();
     }
 
-    // 5. shooting stars
     for (let i = shootingStars.length - 1; i >= 0; i -= 1) {
       const st = shootingStars[i];
       st.x += st.vx;
@@ -749,9 +792,9 @@
       ctx.save();
       ctx.globalAlpha = st.alpha;
       const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 10, st.y - st.vy * 10);
-      grad.addColorStop(0, '#fffdf5');
-      grad.addColorStop(0.5, '#ffe0a3');
-      grad.addColorStop(1, 'rgba(255, 212, 230, 0)');
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.5, '#ffe89e');
+      grad.addColorStop(1, 'rgba(186, 228, 255, 0)');
       ctx.strokeStyle = grad;
       ctx.lineWidth = 2.4;
       ctx.lineCap = 'round';
@@ -763,7 +806,6 @@
       ctx.restore();
     }
 
-    // 6. bursts, hearts & floating music notes
     for (let i = particles.length - 1; i >= 0; i -= 1) {
       const p = particles[i];
       p.x += p.vx;
@@ -801,11 +843,10 @@
   });
 
   renderLyrics();
+  applyPolaroidOrder();
   updateProgressUI();
   syncLyrics(0, true);
-  if (audio.readyState >= 1) {
-    updateProgressUI();
-  }
+  if (audio.readyState >= 1) updateProgressUI();
 
   resizeCanvas();
   initMotes();

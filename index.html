@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-mood="dusk">
+<html lang="en" data-mood="sky">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#ffd9e8" />
+  <meta name="theme-color" content="#bfe5ff" />
   <title>goodnightt, pwettyy :3</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,21 +11,21 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- ambient soft pastel blobs -->
+  <!-- ambient drifting pastel sky & meadow blobs -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="blob blob-1"></div>
     <div class="blob blob-2"></div>
     <div class="blob blob-3"></div>
   </div>
 
-  <!-- hug warm aura overlay -->
+  <!-- warm hug aura overlay -->
   <div class="hug-aura" id="hug-aura" aria-hidden="true"></div>
 
-  <!-- dynamic particles, shooting stars, fireflies, notes & touch ripples -->
+  <!-- interactive particles, petals, shooting stars, notes & ripples -->
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
   <main class="phone-shell">
-    <!-- 1. pastel glass music player + synced glowing lyrics -->
+    <!-- 1. frosted sky-glass player + upgraded synced glowing lyrics -->
     <section class="player-card glass-panel" id="player-card" aria-label="music player">
       <div class="player-topbar">
         <div class="spotify-badge" aria-hidden="true">
@@ -35,7 +35,7 @@
             <path d="M8.1 13c2.5-.7 5.4-.5 7.7.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" />
             <path d="M9.1 15.7c1.8-.4 3.9-.3 5.5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none" />
           </svg>
-          <span class="live-dot" id="live-dot"></span>
+          <span class="live-dot"></span>
         </div>
 
         <div class="equalizer" id="equalizer" aria-hidden="true">
@@ -53,12 +53,12 @@
             <div class="vinyl-grooves"></div>
             <div class="vinyl-center"></div>
           </div>
-          <img class="album-cover" src="assets/honeybee-cover.jpg" alt="honeybee by olivia rodrigo cover" />
+          <img class="album-cover" src="assets/glue-cover.jpg" alt="glue song by beabadoobee cover" />
         </div>
 
         <div class="track-meta">
-          <h1 class="track-title">honeybee</h1>
-          <p class="track-artist">olivia rodrigo</p>
+          <h1 class="track-title">glue song</h1>
+          <p class="track-artist">beabadoobee</p>
         </div>
 
         <button class="icon-btn like-btn" id="like-btn" type="button" aria-label="like song" aria-pressed="false">
@@ -68,12 +68,12 @@
         </button>
       </div>
 
-      <!-- apple-music-style synced lyrics well adapted to pastel dusk/night palette -->
+      <!-- upgraded blurred-to-glowing synced lyrics well -->
       <div class="lyrics-well" id="lyrics-well" aria-label="synced lyrics">
         <div class="lyrics-ambient" aria-hidden="true">
           <span class="lyrics-orb orb-sky"></span>
-          <span class="lyrics-orb orb-rose"></span>
-          <span class="lyrics-orb orb-honey"></span>
+          <span class="lyrics-orb orb-meadow"></span>
+          <span class="lyrics-orb orb-sun"></span>
         </div>
         <div class="lyrics-viewport" id="lyrics-viewport">
           <div class="lyrics-track" id="lyrics-track"></div>
@@ -89,7 +89,7 @@
         </div>
         <div class="time-row">
           <span id="time-current">0:00</span>
-          <span id="time-total">0:26</span>
+          <span id="time-total">0:33</span>
         </div>
       </div>
 
@@ -135,394 +135,310 @@
         </button>
       </div>
 
-      <audio id="bg-audio" src="assets/honeybee.mp3" preload="metadata" loop></audio>
+      <audio id="bg-audio" src="assets/glue-song.m4a" preload="metadata" loop></audio>
     </section>
 
-    <!-- 2. interactive dreamy honeybee blossom-swing stage -->
-    <section class="sky-stage glass-panel" id="sky-stage" aria-label="honeybee starlight swing scene">
-      <!-- twinkling svg starfield, fireflies & hanging blossom vines -->
-      <svg class="starfield-svg" viewBox="0 0 380 226" preserveAspectRatio="none" aria-hidden="true">
+    <!-- 2. interactive cloud-meadow polaroid scrapbook + stuck-together glue duo -->
+    <section class="meadow-stage glass-panel" id="meadow-stage" aria-label="cloud meadow and polaroid scrapbook">
+      <!-- sky stars & rolling pastel meadow backdrop -->
+      <svg class="backdrop-svg" viewBox="0 0 380 236" preserveAspectRatio="none" aria-hidden="true">
         <defs>
-          <radialGradient id="fireflyGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fff4bf" stop-opacity="0.95" />
-            <stop offset="55%" stop-color="#ffd28e" stop-opacity="0.45" />
-            <stop offset="100%" stop-color="#ffbcd8" stop-opacity="0" />
-          </radialGradient>
+          <linearGradient id="hillBack" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#b8eac3" />
+            <stop offset="100%" stop-color="#90d6a7" />
+          </linearGradient>
+          <linearGradient id="hillFront" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#a8e2b4" />
+            <stop offset="100%" stop-color="#7ec996" />
+          </linearGradient>
+          <linearGradient id="hillBackNight" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#2a5763" />
+            <stop offset="100%" stop-color="#1b3e4b" />
+          </linearGradient>
+          <linearGradient id="hillFrontNight" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#244f5c" />
+            <stop offset="100%" stop-color="#173642" />
+          </linearGradient>
         </defs>
 
-        <!-- soft pastel twinkling stars -->
-        <circle class="twinkle t1" cx="32" cy="40" r="2.1" fill="#fff7e2" />
-        <circle class="twinkle t2" cx="84" cy="22" r="1.7" fill="#ffe5f0" />
-        <circle class="twinkle t3" cx="144" cy="42" r="2.2" fill="#fff4d6" />
-        <circle class="twinkle t4" cx="222" cy="24" r="1.8" fill="#fff0f6" />
-        <circle class="twinkle t5" cx="274" cy="48" r="2.1" fill="#fff7e2" />
-        <circle class="twinkle t2" cx="348" cy="82" r="1.8" fill="#ffe5f0" />
-        <circle class="twinkle t4" cx="58" cy="96" r="1.6" fill="#fff7e2" />
-        <circle class="twinkle t1" cx="298" cy="116" r="1.9" fill="#fff4d6" />
+        <!-- stars visible mainly in deepest blue night mode -->
+        <g class="sky-stars">
+          <circle class="twinkle t1" cx="34" cy="30" r="2" fill="#fff8d6" />
+          <circle class="twinkle t2" cx="88" cy="18" r="1.7" fill="#e6f5ff" />
+          <circle class="twinkle t3" cx="152" cy="32" r="2.2" fill="#fff4c4" />
+          <circle class="twinkle t4" cx="222" cy="22" r="1.7" fill="#e6f5ff" />
+          <circle class="twinkle t5" cx="272" cy="44" r="2" fill="#fff8d6" />
+          <circle class="twinkle t2" cx="346" cy="78" r="1.8" fill="#e6f5ff" />
+          <circle class="twinkle t4" cx="62" cy="86" r="1.5" fill="#fff8d6" />
+          <path class="sparkle s1" d="M56 48 Q56 54 50 54 Q56 54 56 60 Q56 54 62 54 Q56 54 56 48Z" fill="#fff7d6" />
+          <path class="sparkle s2" d="M254 64 Q254 70 248 70 Q254 70 254 76 Q254 70 260 70 Q254 70 254 64Z" fill="#e9f6ff" />
+        </g>
 
-        <!-- 4-point sparkles -->
-        <path class="sparkle s1" d="M62 56 Q62 64 54 64 Q62 64 62 72 Q62 64 70 64 Q62 64 62 56Z" fill="#fff6de" />
-        <path class="sparkle s2" d="M120 18 Q120 25 113 25 Q120 25 120 32 Q120 25 127 25 Q120 25 120 18Z" fill="#fff8eb" />
-        <path class="sparkle s3" d="M266 78 Q266 85 259 85 Q266 85 266 92 Q266 85 273 85 Q266 85 266 78Z" fill="#ffe8f3" />
-        <path class="sparkle s4" d="M326 42 Q326 47 321 47 Q326 47 326 52 Q326 47 331 47 Q326 47 326 42Z" fill="#fff6de" />
-
-        <!-- warm floating fireflies (brighter in night mode) -->
-        <g class="firefly ff1">
-          <circle cx="96" cy="134" r="9" fill="url(#fireflyGlow)" />
-          <circle cx="96" cy="134" r="2.2" fill="#fff9d6" />
-        </g>
-        <g class="firefly ff2">
-          <circle cx="284" cy="144" r="10" fill="url(#fireflyGlow)" />
-          <circle cx="284" cy="144" r="2.4" fill="#fff9d6" />
-        </g>
-        <g class="firefly ff3">
-          <circle cx="136" cy="72" r="8" fill="url(#fireflyGlow)" />
-          <circle cx="136" cy="72" r="2" fill="#fff4cf" />
-        </g>
+        <!-- rolling meadow hills -->
+        <path class="hill-back" d="M-10 182 Q95 144 210 176 T390 166 L390 240 L-10 240 Z" />
+        <path class="hill-front" d="M-10 202 Q110 168 235 198 T390 186 L390 240 L-10 240 Z" />
       </svg>
 
-      <!-- top-left swaying blossom & star-charm garland -->
-      <div class="garland-left" aria-hidden="true">
-        <div class="vine-drop vine-a">
-          <svg viewBox="0 0 30 30" class="charm-svg">
-            <circle cx="15" cy="15" r="5" fill="#fff4be" />
-            <circle cx="15" cy="7.5" r="4.8" fill="#ffd2e4" />
-            <circle cx="22" cy="12.5" r="4.8" fill="#ffdce9" />
-            <circle cx="19.5" cy="20.8" r="4.8" fill="#ffc6dc" />
-            <circle cx="10.5" cy="20.8" r="4.8" fill="#ffdce9" />
-            <circle cx="8" cy="12.5" r="4.8" fill="#ffd2e4" />
-            <circle cx="15" cy="15" r="4.2" fill="#ffe79e" />
-          </svg>
-        </div>
-        <div class="vine-drop vine-b">
-          <svg viewBox="0 0 26 26" class="charm-svg">
-            <path d="M13 3c4 0 7 4 7 8.5a7 7 0 0 1-14 0C6 7 9 3 13 3z" fill="#ffe39f" stroke="#fff7df" stroke-width="1.4" />
-            <circle cx="10.8" cy="11" r="1.4" fill="#fff9eb" opacity="0.85" />
-          </svg>
+      <!-- drifting fluffy clouds -->
+      <button class="cloud-btn cloud-left" type="button" aria-label="fluffy cloud">
+        <svg viewBox="0 0 130 62" aria-hidden="true">
+          <path d="M24 50h80a16 16 0 0 0 2-31.8A23 23 0 0 0 60 12a20 20 0 0 0-34 13A13.5 13.5 0 0 0 24 50z" fill="rgba(255, 255, 255, 0.78)" />
+        </svg>
+      </button>
+
+      <button class="cloud-btn cloud-mid" type="button" aria-label="fluffy cloud">
+        <svg viewBox="0 0 110 54" aria-hidden="true">
+          <path d="M20 44h68a13.5 13.5 0 0 0 2-26.8A19 19 0 0 0 51 11a16.5 16.5 0 0 0-29 10.5A11.5 11.5 0 0 0 20 44z" fill="rgba(255, 255, 255, 0.62)" />
+        </svg>
+      </button>
+
+      <!-- interactive origami paper airplane gliding across the sky -->
+      <button class="plane-btn" id="plane-btn" type="button" aria-label="tap paper airplane">
+        <svg viewBox="0 0 58 38" aria-hidden="true">
+          <path d="M4 18L54 6L34 32L24 22L4 18Z" fill="#ffffff" stroke="#b9defa" stroke-width="1.6" stroke-linejoin="round" />
+          <path d="M54 6L24 22L28 30L34 32" fill="#d9efff" stroke="#a6d4f7" stroke-width="1.3" stroke-linejoin="round" />
+          <path d="M4 18L24 22" stroke="#b9defa" stroke-width="1.3" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <!-- interactive hanging moon-starlight toggle (sky <-> deepest blue) -->
+      <button class="moon-cord-btn" id="moon-btn" type="button" aria-label="toggle deepest blue night">
+        <span class="cord-line" aria-hidden="true"></span>
+        <span class="moon-halo" aria-hidden="true"></span>
+        <svg class="moon-svg" viewBox="0 0 88 88" aria-hidden="true">
+          <defs>
+            <linearGradient id="moonGradSky" x1="15%" y1="10%" x2="85%" y2="90%">
+              <stop offset="0%" stop-color="#fff8d6" />
+              <stop offset="100%" stop-color="#ffe19e" />
+            </linearGradient>
+          </defs>
+          <path d="M54 12a27 27 0 1 0 18 46A22 22 0 0 1 54 12z" fill="url(#moonGradSky)" stroke="#fffdf0" stroke-width="2" stroke-linejoin="round" />
+          <path d="M32 42c2 2.2 5.4 2.2 7.4 0" fill="none" stroke="#6d563c" stroke-width="2" stroke-linecap="round" />
+          <ellipse cx="41" cy="48" rx="3.2" ry="1.8" fill="#ffa1bd" opacity="0.72" />
+        </svg>
+      </button>
+
+      <!-- LEFT SIDE: interactive polaroid scrapbook stack of gf photos -->
+      <div class="polaroid-zone" id="polaroid-zone">
+        <button class="polaroid-deck" id="polaroid-deck" type="button" aria-label="flip photo card">
+          <article class="polaroid-card" data-slot="0">
+            <span class="washi-tape tape-blue" aria-hidden="true"></span>
+            <div class="photo-frame">
+              <img src="assets/gf-1.jpg" alt="cute smiling selfie" />
+            </div>
+            <span class="polaroid-sticker" aria-hidden="true">
+              <svg viewBox="0 0 20 20"><path d="M10 16s-5.3-3.4-7-6.4C1.7 7.1 3 4.1 5.9 3.9c1.6-.1 3 .7 4.1 2.1 1.1-1.4 2.5-2.2 4.1-2.1 2.9.2 4.2 3.2 2.9 5.7-1.7 3-7 6.4-7 6.4z" fill="#ff8db5" /></svg>
+            </span>
+          </article>
+
+          <article class="polaroid-card" data-slot="1">
+            <span class="washi-tape tape-mint" aria-hidden="true"></span>
+            <div class="photo-frame">
+              <img src="assets/gf-2.jpg" alt="funny cute collage" />
+            </div>
+            <span class="polaroid-sticker" aria-hidden="true">
+              <svg viewBox="0 0 20 20"><path d="M10 2l2.2 4.8 5.2.6-3.8 3.6 1 5.2L10 13.6l-4.6 2.6 1-5.2-3.8-3.6 5.2-.6z" fill="#ffd97d" /></svg>
+            </span>
+          </article>
+
+          <article class="polaroid-card" data-slot="2">
+            <span class="washi-tape tape-butter" aria-hidden="true"></span>
+            <div class="photo-frame">
+              <img src="assets/gf-3.jpg" alt="aesthetic mirror selfie" />
+            </div>
+            <span class="polaroid-sticker" aria-hidden="true">
+              <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.4" fill="#ffe184" /><circle cx="10" cy="4.8" r="2.8" fill="#ffffff" /><circle cx="15" cy="8.4" r="2.8" fill="#ffffff" /><circle cx="13.2" cy="14.2" r="2.8" fill="#ffffff" /><circle cx="6.8" cy="14.2" r="2.8" fill="#ffffff" /><circle cx="5" cy="8.4" r="2.8" fill="#ffffff" /></svg>
+            </span>
+          </article>
+
+          <article class="polaroid-card" data-slot="3">
+            <span class="washi-tape tape-pink" aria-hidden="true"></span>
+            <div class="photo-frame">
+              <img src="assets/gf-4.jpg" alt="cute foam mask collage" />
+            </div>
+            <span class="polaroid-sticker" aria-hidden="true">
+              <svg viewBox="0 0 20 20"><path d="M10 16s-5.3-3.4-7-6.4C1.7 7.1 3 4.1 5.9 3.9c1.6-.1 3 .7 4.1 2.1 1.1-1.4 2.5-2.2 4.1-2.1 2.9.2 4.2 3.2 2.9 5.7-1.7 3-7 6.4-7 6.4z" fill="#7ec4ff" /></svg>
+            </span>
+          </article>
+        </button>
+
+        <!-- minimal photo pagination dots (zero text!) -->
+        <div class="polaroid-dots" id="polaroid-dots" aria-label="photo indicator">
+          <span class="pdot is-active"></span>
+          <span class="pdot"></span>
+          <span class="pdot"></span>
+          <span class="pdot"></span>
         </div>
       </div>
 
-      <!-- interactive hanging sleepy crescent moon hugging a glowing honey lantern (toggles nightlight) -->
-      <button class="moon-cord-btn" id="moon-btn" type="button" aria-label="toggle cozy nightlight">
-        <span class="cord-line" aria-hidden="true"></span>
-        <span class="moon-halo" aria-hidden="true"></span>
-        <svg class="moon-svg" viewBox="0 0 96 106" aria-hidden="true">
-          <defs>
-            <linearGradient id="moonGrad" x1="15%" y1="10%" x2="85%" y2="90%">
-              <stop offset="0%" stop-color="#fff8e3" />
-              <stop offset="100%" stop-color="#ffd9e8" />
-            </linearGradient>
-            <radialGradient id="lanternDrop" cx="50%" cy="45%" r="55%">
-              <stop offset="0%" stop-color="#fffbe6" />
-              <stop offset="60%" stop-color="#ffe194" />
-              <stop offset="100%" stop-color="#ffb8cf" />
-            </radialGradient>
-          </defs>
-          <!-- sleepy crescent moon -->
-          <path d="M58 10a29 29 0 1 0 19 49A23.5 23.5 0 0 1 58 10z" fill="url(#moonGrad)" stroke="#fff2f7" stroke-width="2" stroke-linejoin="round" />
-          <!-- tiny sleepy eye & rosy blush -->
-          <path d="M35 41c2.2 2.4 5.8 2.4 8 0" fill="none" stroke="#85516a" stroke-width="2.1" stroke-linecap="round" />
-          <ellipse cx="44" cy="47.5" rx="3.5" ry="2" fill="#ff9cc0" opacity="0.72" />
-          <!-- dangling tiny honey-drop lantern from moon tip -->
-          <line x1="65" y1="61" x2="65" y2="73" stroke="#fff3db" stroke-width="1.5" stroke-linecap="round" />
-          <g class="lantern-bob">
-            <path d="M65 72c4.5 5 8 9.2 8 13.5a8 8 0 0 1-16 0c0-4.3 3.5-8.5 8-13.5z" fill="url(#lanternDrop)" stroke="#fff8e8" stroke-width="1.5" />
-            <circle cx="62.5" cy="83" r="1.8" fill="#ffffff" opacity="0.7" />
-          </g>
-        </svg>
-      </button>
-
-      <!-- drifting fluffy pastel clouds -->
-      <button class="cloud-btn cloud-back" type="button" aria-label="fluffy cloud">
-        <svg viewBox="0 0 140 70" aria-hidden="true">
-          <path d="M26 56h86a18 18 0 0 0 2-35.8A26 26 0 0 0 64 14a22 22 0 0 0-38 14.5A15 15 0 0 0 26 56z" fill="rgba(255, 246, 250, 0.58)" />
-        </svg>
-      </button>
-
-      <button class="cloud-btn cloud-front" type="button" aria-label="fluffy cloud">
-        <svg viewBox="0 0 150 75" aria-hidden="true">
-          <path d="M28 60h92a19 19 0 0 0 3-37.7A27 27 0 0 0 70 15a23 23 0 0 0-41 15A16 16 0 0 0 28 60z" fill="rgba(255, 249, 252, 0.72)" />
-        </svg>
-      </button>
-
-      <!-- mini orbiting baby star-bee buddy -->
-      <button class="mini-bee-btn" id="mini-bee-btn" type="button" aria-label="tiny star bee buddy">
-        <svg viewBox="0 0 54 46" aria-hidden="true">
-          <!-- fluttering mini wings -->
-          <g class="mini-wing-l">
-            <ellipse cx="21" cy="14" rx="7" ry="4.5" transform="rotate(-24 21 14)" fill="#ffffff" fill-opacity="0.86" stroke="#ffd8ea" stroke-width="1.2" />
-          </g>
-          <g class="mini-wing-r">
-            <ellipse cx="31" cy="14" rx="7" ry="4.5" transform="rotate(24 31 14)" fill="#ffffff" fill-opacity="0.86" stroke="#ffd8ea" stroke-width="1.2" />
-          </g>
-          <!-- chubby round mini body -->
-          <ellipse cx="26" cy="25" rx="12" ry="9.5" fill="#ffebad" stroke="#fff7df" stroke-width="1.5" />
-          <path d="M21 16.5c-1.5 5-1.5 12 0 17M27 16c-1.3 5.5-1.3 12.5 0 18" fill="none" stroke="#85526b" stroke-width="2.6" stroke-linecap="round" opacity="0.72" />
-          <!-- tiny happy dot eyes & blush -->
-          <circle cx="32.5" cy="23.5" r="1.4" fill="#6b3a52" />
-          <ellipse cx="32.5" cy="26.5" rx="2.4" ry="1.3" fill="#ff96bc" opacity="0.85" />
-        </svg>
-      </button>
-
-      <!-- centerpiece: sleepy chubby honeybee swinging on a blossom petal swing -->
-      <button class="swing-hero-btn" id="bee-swing-btn" type="button" aria-label="boop sleepy honeybee on swing">
-        <!-- animated svg dream bubbles (zero text!) -->
+      <!-- RIGHT SIDE: stuck-together "glue song" mochi duo -->
+      <button class="glue-duo-btn" id="glue-duo-btn" type="button" aria-label="boop glued cloud pals">
         <div class="dream-bubbles" aria-hidden="true">
           <span class="dbubble db1"></span>
           <span class="dbubble db2"></span>
           <span class="dbubble db3">
             <svg viewBox="0 0 20 20">
-              <path d="M10 16s-5.3-3.4-7-6.4C1.7 7.1 3 4.1 5.9 3.9c1.6-.1 3 .7 4.1 2.1 1.1-1.4 2.5-2.2 4.1-2.1 2.9.2 4.2 3.2 2.9 5.7-1.7 3-7 6.4-7 6.4z" fill="#ff8bb6" />
+              <path d="M10 16s-5.3-3.4-7-6.4C1.7 7.1 3 4.1 5.9 3.9c1.6-.1 3 .7 4.1 2.1 1.1-1.4 2.5-2.2 4.1-2.1 2.9.2 4.2 3.2 2.9 5.7-1.7 3-7 6.4-7 6.4z" fill="#ff8db5" />
             </svg>
           </span>
         </div>
 
-        <svg class="swing-hero-svg" viewBox="0 0 210 216" aria-hidden="true">
+        <svg class="glue-duo-svg" viewBox="0 0 184 128" aria-hidden="true">
           <defs>
-            <linearGradient id="beeBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#fff4c4" />
-              <stop offset="65%" stop-color="#ffe19c" />
-              <stop offset="100%" stop-color="#ffd28a" />
+            <linearGradient id="blueMochi" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#e8f6ff" />
+              <stop offset="100%" stop-color="#a8dbff" />
             </linearGradient>
-            <linearGradient id="wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.94" />
-              <stop offset="100%" stop-color="#ffd8eb" stop-opacity="0.78" />
-            </linearGradient>
-            <linearGradient id="seatCloud" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#fff8fb" />
-              <stop offset="100%" stop-color="#ffd5e6" />
-            </linearGradient>
-            <linearGradient id="scarfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#ffafd0" />
-              <stop offset="100%" stop-color="#ff85b3" />
+            <linearGradient id="creamMochi" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fffdf8" />
+              <stop offset="100%" stop-color="#ffe2ec" />
             </linearGradient>
           </defs>
 
-          <!-- entire pendulum swing assembly anchored near top center -->
-          <g class="swing-pendulum">
-            <!-- blossom vine swing ropes -->
-            <path d="M72 0 Q64 76 58 148" fill="none" stroke="#fff3f7" stroke-width="2.4" stroke-linecap="round" opacity="0.88" />
-            <path d="M138 0 Q146 76 152 148" fill="none" stroke="#fff3f7" stroke-width="2.4" stroke-linecap="round" opacity="0.88" />
+          <!-- soft ground shadow -->
+          <ellipse cx="92" cy="112" rx="68" ry="9" fill="#4f9971" opacity="0.24" />
 
-            <!-- tiny blossoms woven on swing ropes -->
-            <g class="rope-flower">
-              <circle cx="66" cy="48" r="5" fill="#ffd8e8" />
-              <circle cx="66" cy="48" r="2.2" fill="#ffe699" />
-              <circle cx="144" cy="64" r="5" fill="#ffd8e8" />
-              <circle cx="144" cy="64" r="2.2" fill="#ffe699" />
-              <circle cx="61" cy="112" r="4.2" fill="#ffe9f2" />
-              <circle cx="61" cy="112" r="1.8" fill="#ffe699" />
-              <circle cx="149" cy="118" r="4.2" fill="#ffe9f2" />
-              <circle cx="149" cy="118" r="1.8" fill="#ffe699" />
+          <!-- duo wrapper -->
+          <g class="duo-group">
+            <!-- left pal: sky-blue cloudie mochi -->
+            <g class="pal-left">
+              <path d="M22 92c0-20 12-36 33-36s32 16 32 36c0 12-10 18-32 18S22 104 22 92z" fill="url(#blueMochi)" stroke="#ffffff" stroke-width="2" />
+              <!-- little cloud curl on top -->
+              <circle cx="48" cy="57" r="9" fill="#e8f6ff" />
+              <circle cx="60" cy="59" r="7" fill="#eef8ff" />
+              <!-- sleepy vs happy eyes -->
+              <g class="eyes-sleepy">
+                <path d="M39 80c2.2 2.6 5.6 2.6 7.8 0" fill="none" stroke="#355a78" stroke-width="2.1" stroke-linecap="round" />
+                <path d="M60 80c2.2 2.6 5.6 2.6 7.8 0" fill="none" stroke="#355a78" stroke-width="2.1" stroke-linecap="round" />
+              </g>
+              <g class="eyes-happy">
+                <path d="M39 82c2.2-3.4 5.6-3.4 7.8 0" fill="none" stroke="#355a78" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M60 82c2.2-3.4 5.6-3.4 7.8 0" fill="none" stroke="#355a78" stroke-width="2.2" stroke-linecap="round" />
+              </g>
+              <ellipse class="pal-cheek" cx="36" cy="86" rx="4.8" ry="2.6" fill="#ff94b8" opacity="0.68" />
+              <ellipse class="pal-cheek" cx="71" cy="86" rx="4.8" ry="2.6" fill="#ff94b8" opacity="0.68" />
+              <path d="M50 86c1.5 1.8 3.6 1.5 3.6-.3 0 1.8 2.1 2.1 3.6.3" fill="none" stroke="#355a78" stroke-width="1.8" stroke-linecap="round" />
             </g>
 
-            <!-- soft ground shadow under swing -->
-            <ellipse cx="105" cy="186" rx="54" ry="8" fill="#d989ab" opacity="0.2" />
-
-            <!-- plush petal-cloud swing seat -->
-            <path d="M44 152c4-11 22-14 61-14s57 3 61 14c3 8-8 19-24 21-15 2-59 2-74 0-16-2-27-13-24-21z" fill="url(#seatCloud)" stroke="#ffffff" stroke-width="2" />
-            <!-- seat side blossoms -->
-            <circle cx="56" cy="150" r="6" fill="#ffc4dc" />
-            <circle cx="56" cy="150" r="2.4" fill="#fff0a8" />
-            <circle cx="154" cy="150" r="6" fill="#ffc4dc" />
-            <circle cx="154" cy="150" r="2.4" fill="#fff0a8" />
-
-            <!-- chubby sleepy honeybee sitting cozily on swing -->
-            <g class="bee-character">
-              <!-- back iridescent pastel wings -->
-              <g class="bee-wing-l">
-                <ellipse cx="67" cy="96" rx="18" ry="11.5" transform="rotate(-28 67 96)" fill="url(#wingGrad)" stroke="#fff7fb" stroke-width="1.8" />
-                <ellipse cx="70" cy="98" rx="9" ry="5" transform="rotate(-28 70 98)" fill="#ffffff" opacity="0.55" />
-              </g>
-              <g class="bee-wing-r">
-                <ellipse cx="143" cy="96" rx="18" ry="11.5" transform="rotate(28 143 96)" fill="url(#wingGrad)" stroke="#fff7fb" stroke-width="1.8" />
-                <ellipse cx="140" cy="98" rx="9" ry="5" transform="rotate(28 140 98)" fill="#ffffff" opacity="0.55" />
-              </g>
-
-              <!-- tiny swinging feet dangling off swing -->
-              <g class="bee-feet">
-                <ellipse cx="89" cy="159" rx="7.5" ry="5" transform="rotate(-10 89 159)" fill="#8a566f" stroke="#fff2f7" stroke-width="1.4" />
-                <ellipse cx="121" cy="159" rx="7.5" ry="5" transform="rotate(10 121 159)" fill="#8a566f" stroke="#fff2f7" stroke-width="1.4" />
-              </g>
-
-              <!-- chubby round body -->
-              <ellipse cx="105" cy="126" rx="34" ry="30" fill="url(#beeBodyGrad)" stroke="#fff7e2" stroke-width="2" />
-
-              <!-- soft cocoa-plum honey stripes -->
-              <path d="M74 123c18 6 44 6 62 0" fill="none" stroke="#85516a" stroke-width="7.5" stroke-linecap="round" opacity="0.88" />
-              <path d="M79 138c15 5 37 5 52 0" fill="none" stroke="#85516a" stroke-width="7" stroke-linecap="round" opacity="0.88" />
-
-              <!-- cozy strawberry-pink knit blanket/scarf tucked around tummy -->
-              <path d="M75 117c10 7 49 7 60 0 4 9-1 22-12 26-11 4-25 4-36 0-11-4-16-17-12-26z" fill="url(#scarfGrad)" opacity="0.92" stroke="#ffe7f0" stroke-width="1.6" />
-              <circle cx="94" cy="130" r="2.1" fill="#fff7fa" opacity="0.85" />
-              <circle cx="114" cy="132" r="1.8" fill="#fff7fa" opacity="0.85" />
-
-              <!-- fluffy chubby head -->
-              <ellipse cx="105" cy="92" rx="33" ry="27" fill="url(#beeBodyGrad)" stroke="#fff7e2" stroke-width="2" />
-
-              <!-- bouncy heart-tipped antennae -->
-              <g class="antenna-l">
-                <path d="M90 68c-4-10-10-15-15-15" fill="none" stroke="#85516a" stroke-width="2.4" stroke-linecap="round" />
-                <circle cx="74" cy="53" r="4.5" fill="#ff8db8" stroke="#fff6fa" stroke-width="1.4" />
-              </g>
-              <g class="antenna-r">
-                <path d="M120 68c4-10 10-15 15-15" fill="none" stroke="#85516a" stroke-width="2.4" stroke-linecap="round" />
-                <circle cx="136" cy="53" r="4.5" fill="#ff8db8" stroke="#fff6fa" stroke-width="1.4" />
-              </g>
-
-              <!-- tiny cute tuft of fluff on forehead -->
-              <path d="M98 67c2-5 6-6 8-2 2-4 6-3 7 2" fill="none" stroke="#ffd885" stroke-width="3" stroke-linecap="round" />
-
-              <!-- sleepy closed eyes (default) -->
+            <!-- right pal: cream-blush bunny mochi -->
+            <g class="pal-right">
+              <!-- cute bunny ears -->
+              <ellipse cx="116" cy="40" rx="7.5" ry="17" fill="url(#creamMochi)" stroke="#ffffff" stroke-width="1.8" />
+              <ellipse cx="116" cy="41" rx="3.8" ry="10" fill="#ffc2d8" opacity="0.78" />
+              <ellipse cx="141" cy="40" rx="7.5" ry="17" fill="url(#creamMochi)" stroke="#ffffff" stroke-width="1.8" />
+              <ellipse cx="141" cy="41" rx="3.8" ry="10" fill="#ffc2d8" opacity="0.78" />
+              <!-- chubby body -->
+              <path d="M96 92c0-20 12-36 33-36s32 16 32 36c0 12-10 18-32 18s-33-6-33-18z" fill="url(#creamMochi)" stroke="#ffffff" stroke-width="2" />
+              <!-- sleepy vs happy eyes -->
               <g class="eyes-sleepy">
-                <path d="M84 91c3 3.4 7.5 3.4 10.5 0" fill="none" stroke="#78465e" stroke-width="2.3" stroke-linecap="round" />
-                <path d="M115.5 91c3 3.4 7.5 3.4 10.5 0" fill="none" stroke="#78465e" stroke-width="2.3" stroke-linecap="round" />
+                <path d="M113 80c2.2 2.6 5.6 2.6 7.8 0" fill="none" stroke="#784b62" stroke-width="2.1" stroke-linecap="round" />
+                <path d="M134 80c2.2 2.6 5.6 2.6 7.8 0" fill="none" stroke="#784b62" stroke-width="2.1" stroke-linecap="round" />
               </g>
-
-              <!-- happy smiling eyes (shown on boop!) -->
               <g class="eyes-happy">
-                <path d="M84 93c3-4.2 7.5-4.2 10.5 0" fill="none" stroke="#78465e" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M115.5 93c3-4.2 7.5-4.2 10.5 0" fill="none" stroke="#78465e" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M113 82c2.2-3.4 5.6-3.4 7.8 0" fill="none" stroke="#784b62" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M134 82c2.2-3.4 5.6-3.4 7.8 0" fill="none" stroke="#784b62" stroke-width="2.2" stroke-linecap="round" />
               </g>
+              <ellipse class="pal-cheek" cx="110" cy="86" rx="4.8" ry="2.6" fill="#ff94b8" opacity="0.72" />
+              <ellipse class="pal-cheek" cx="145" cy="86" rx="4.8" ry="2.6" fill="#ff94b8" opacity="0.72" />
+              <path d="M124 86c1.5 1.8 3.6 1.5 3.6-.3 0 1.8 2.1 2.1 3.6.3" fill="none" stroke="#784b62" stroke-width="1.8" stroke-linecap="round" />
+            </g>
 
-              <!-- rosy cheeks -->
-              <ellipse class="bee-cheek" cx="81" cy="98" rx="6" ry="3.3" fill="#ff8fb8" opacity="0.72" />
-              <ellipse class="bee-cheek" cx="129" cy="98" rx="6" ry="3.3" fill="#ff8fb8" opacity="0.72" />
-
-              <!-- cute :3 smile -->
-              <path d="M100.5 98c1.8 2.1 4.5 1.8 4.5-.4 0 2.2 2.7 2.5 4.5.4" fill="none" stroke="#78465e" stroke-width="2" stroke-linecap="round" />
-
-              <!-- tiny paws holding the swing vines / tucked in blanket -->
-              <ellipse cx="77" cy="116" rx="6.5" ry="5" transform="rotate(-18 77 116)" fill="#ffe5a3" stroke="#fff7e2" stroke-width="1.6" />
-              <ellipse cx="133" cy="116" rx="6.5" ry="5" transform="rotate(18 133 116)" fill="#ffe5a3" stroke="#fff7e2" stroke-width="1.6" />
+            <!-- cute glowing glue heart band-aid sticking them together -->
+            <g class="glue-heart">
+              <rect x="78" y="88" width="28" height="12" rx="6" fill="#fff4cf" stroke="#ffffff" stroke-width="1.6" />
+              <path d="M92 98s-4-2.5-5.2-4.8c-1-1.8.1-4 2.2-4.1 1.2-.1 2.2.5 3 1.5.8-1 1.8-1.6 3-1.5 2.1.1 3.2 2.3 2.2 4.1-1.2 2.3-5.2 4.8-5.2 4.8z" fill="#ff7faa" />
             </g>
           </g>
         </svg>
       </button>
 
-      <!-- interactive bottom-left companion: cute honey-pot & blooming flower -->
-      <button class="honey-flower-btn" id="honey-flower-btn" type="button" aria-label="bloom flower and honey jar">
-        <svg class="honey-flower-svg" viewBox="0 0 112 96" aria-hidden="true">
-          <!-- swaying stem + animated blooming flower -->
-          <g class="flower-stem">
-            <path d="M78 86 Q82 60 76 38" fill="none" stroke="#a6dcb9" stroke-width="3.6" stroke-linecap="round" />
-            <ellipse cx="86" cy="64" rx="8" ry="4" transform="rotate(-28 86 64)" fill="#b2e4c4" />
-            <g class="bloom-head">
-              <ellipse class="petal p-l" cx="73" cy="31" rx="7" ry="12" fill="#ffc2db" stroke="#fff6fa" stroke-width="1.3" />
-              <ellipse class="petal p-r" cx="79" cy="31" rx="7" ry="12" fill="#ffc2db" stroke="#fff6fa" stroke-width="1.3" />
-              <ellipse class="petal p-c" cx="76" cy="29" rx="7.5" ry="12.5" fill="#ffd9e8" stroke="#fff6fa" stroke-width="1.3" />
-              <circle cx="76" cy="35" r="4.5" fill="#ffe794" />
-            </g>
+      <!-- interactive meadow daisy sprout patch -->
+      <button class="daisy-btn" id="daisy-btn" type="button" aria-label="pop meadow daisies">
+        <svg class="daisy-svg" viewBox="0 0 64 46" aria-hidden="true">
+          <g class="daisy-item d1">
+            <path d="M22 44 Q20 30 22 20" fill="none" stroke="#62b57c" stroke-width="2.8" stroke-linecap="round" />
+            <circle cx="22" cy="14" r="4" fill="#ffffff" />
+            <circle cx="27" cy="18" r="4" fill="#ffffff" />
+            <circle cx="25" cy="24" r="4" fill="#ffffff" />
+            <circle cx="19" cy="24" r="4" fill="#ffffff" />
+            <circle cx="17" cy="18" r="4" fill="#ffffff" />
+            <circle cx="22" cy="19" r="3.8" fill="#ffe17d" />
           </g>
-
-          <!-- chubby smiling pastel honey-jar -->
-          <g class="honey-jar">
-            <ellipse cx="40" cy="87" rx="22" ry="4.5" fill="#d989ab" opacity="0.22" />
-            <!-- jar glass body -->
-            <rect x="20" y="45" width="40" height="40" rx="14" fill="#fff3c9" stroke="#ffffff" stroke-width="2" />
-            <!-- warm honey fill -->
-            <path d="M22 61c6-3 12 3 18 0s12-3 18 0v10a12 12 0 0 1-12 12H34a12 12 0 0 1-12-12V61z" fill="#ffd37d" opacity="0.9" />
-            <!-- dripping honey lid -->
-            <rect x="23" y="38" width="34" height="10" rx="5" fill="#ffc4dc" stroke="#fff6fa" stroke-width="1.6" />
-            <path d="M28 48c0 5 5 5 5 0M42 48c0 7 6 7 6 0" fill="#ffd37d" />
-            <!-- kawaii jar face -->
-            <circle cx="33" cy="69" r="1.7" fill="#7c4b62" />
-            <circle cx="47" cy="69" r="1.7" fill="#7c4b62" />
-            <path d="M37.5 72c1.4 1.8 3.6 1.8 5 0" fill="none" stroke="#7c4b62" stroke-width="1.6" stroke-linecap="round" />
-            <ellipse cx="29.5" cy="72" rx="2.8" ry="1.5" fill="#ff94bb" opacity="0.7" />
-            <ellipse cx="50.5" cy="72" rx="2.8" ry="1.5" fill="#ff94bb" opacity="0.7" />
+          <g class="daisy-item d2">
+            <path d="M46 44 Q48 34 45 26" fill="none" stroke="#62b57c" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="45" cy="21" r="3.4" fill="#ffffff" />
+            <circle cx="49" cy="24" r="3.4" fill="#ffffff" />
+            <circle cx="48" cy="29" r="3.4" fill="#ffffff" />
+            <circle cx="42" cy="29" r="3.4" fill="#ffffff" />
+            <circle cx="41" cy="24" r="3.4" fill="#ffffff" />
+            <circle cx="45" cy="25" r="3.2" fill="#ffe17d" />
           </g>
         </svg>
       </button>
     </section>
 
-    <!-- 3. sweet lowercase messages & pure-animation interactive gift dock -->
-    <section class="notes-area" aria-label="goodnight notes">
-      <!-- always visible greeting -->
+    <!-- 3. sweet lowercase message & pure-animation gift dock -->
+    <section class="notes-area" aria-label="sweet notes">
+      <!-- main required message visible immediately -->
       <article class="note-card glass-panel is-revealed" id="note-1">
         <span class="note-badge" aria-hidden="true">
           <svg viewBox="0 0 24 24">
-            <path d="M12 2.5l2.3 5.2 5.7.7-4.2 3.9 1.1 5.6L12 15l-4.9 2.9 1.1-5.6L4 8.4l5.7-.7z" fill="#ffe194" stroke="#fff7df" stroke-width="1.2" stroke-linejoin="round" />
+            <path d="M12 20s-6.5-4.1-8.5-7.7C1.9 9.4 3.5 5.8 6.9 5.5c1.9-.2 3.6.9 5.1 2.6 1.5-1.7 3.2-2.8 5.1-2.6 3.4.3 5 3.9 3.4 6.8C18.5 15.9 12 20 12 20z" fill="#63b3ed" />
+          </svg>
+        </span>
+        <p class="note-text">from my deepest blue, to the most i've ever seen, i love uuu sm&lt;3</p>
+      </article>
+
+      <!-- unlocked via love envelope -->
+      <article class="note-card glass-panel is-hidden" id="note-2" aria-live="polite">
+        <span class="note-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2.5l2.3 5.2 5.7.7-4.2 3.9 1.1 5.6L12 15l-4.9 2.9 1.1-5.6L4 8.4l5.7-.7z" fill="#ffe184" />
           </svg>
         </span>
         <p class="note-text">goodnightt, pwettyy :3</p>
       </article>
 
-      <!-- unlocked by tapping the animated honey-letter -->
-      <article class="note-card glass-panel is-hidden" id="note-2" aria-live="polite">
-        <span class="note-badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 20s-6.5-4.1-8.5-7.7C1.9 9.4 3.5 5.8 6.9 5.5c1.9-.2 3.6.9 5.1 2.6 1.5-1.7 3.2-2.8 5.1-2.6 3.4.3 5 3.9 3.4 6.8C18.5 15.9 12 20 12 20z" fill="#ff84b2" />
-          </svg>
-        </span>
-        <div class="note-lines">
-          <p class="note-text">makasiii yaaa buat smuanyaaa</p>
-          <p class="note-text">makasii jugaa kontennyaa wkwkwk lucuuw bgtt</p>
-        </div>
-      </article>
-
-      <!-- unlocked by tapping/holding the warm hug orb -->
-      <article class="note-card glass-panel is-hidden" id="note-3" aria-live="polite">
-        <span class="note-badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="4.2" fill="#ffe08f" />
-            <circle cx="12" cy="5.5" r="3.2" fill="#ffb9d5" />
-            <circle cx="18" cy="10" r="3.2" fill="#ffc9de" />
-            <circle cx="15.8" cy="17" r="3.2" fill="#ffb9d5" />
-            <circle cx="8.2" cy="17" r="3.2" fill="#ffc9de" />
-            <circle cx="6" cy="10" r="3.2" fill="#ffb9d5" />
-          </svg>
-        </span>
-        <p class="note-text">love u sm, temennn idupp.</p>
-      </article>
-
-      <!-- 3 pure-animation interactive SVG toys (less text, more animation!) -->
+      <!-- 3 pure-animation interactive SVG buttons (zero text!) -->
       <div class="actions-dock" id="actions-dock">
-        <!-- 1. interactive honey-sealed love letter -->
-        <button class="action-tile glass-panel needs-attention" id="envelope-btn" type="button" aria-label="open love note">
+        <button class="action-tile glass-panel needs-attention" id="envelope-btn" type="button" aria-label="open note">
           <div class="envelope-scene" aria-hidden="true">
             <svg class="envelope-svg" viewBox="0 0 88 68">
-              <rect x="8" y="18" width="72" height="44" rx="10" fill="#ffeaf2" stroke="#fff7fa" stroke-width="2" />
+              <rect x="8" y="18" width="72" height="44" rx="10" fill="#e6f4ff" stroke="#ffffff" stroke-width="2" />
               <g class="letter-slip">
-                <rect x="16" y="10" width="56" height="36" rx="7" fill="#ffffff" stroke="#ffd2e3" stroke-width="1.6" />
-                <path d="M27 22h34M31 29h26" stroke="#f7b2cb" stroke-width="2.4" stroke-linecap="round" />
-                <circle cx="58" cy="18" r="3" fill="#ffe094" />
+                <rect x="16" y="10" width="56" height="36" rx="7" fill="#ffffff" stroke="#b9defa" stroke-width="1.6" />
+                <path d="M27 22h34M31 29h26" stroke="#8dc8f7" stroke-width="2.4" stroke-linecap="round" />
+                <circle cx="58" cy="18" r="3" fill="#ffe184" />
               </g>
-              <path d="M8 24l36 22 36-22v30a9 9 0 0 1-9 9H17a9 9 0 0 1-9-9V24z" fill="#ffd4e5" stroke="#fff7fa" stroke-width="1.8" stroke-linejoin="round" />
-              <path class="env-flap" d="M8 23c0-3 2.5-5 5.5-5h61c3 0 5.5 2 5.5 5L44 45 8 23z" fill="#ffc4dc" stroke="#fff7fa" stroke-width="1.8" stroke-linejoin="round" />
-              <path class="env-seal" d="M44 47.5s-5.4-3.4-7.1-6.4c-1.3-2.4.1-5.4 3-5.6 1.6-.1 3 .7 4.1 2.1 1.1-1.4 2.5-2.2 4.1-2.1 2.9.2 4.3 3.2 3 5.6-1.7 3-7.1 6.4-7.1 6.4z" fill="#ff7aa8" />
+              <path d="M8 24l36 22 36-22v30a9 9 0 0 1-9 9H17a9 9 0 0 1-9-9V24z" fill="#cbe8ff" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" />
+              <path class="env-flap" d="M8 23c0-3 2.5-5 5.5-5h61c3 0 5.5 2 5.5 5L44 45 8 23z" fill="#b8e0ff" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" />
+              <path class="env-seal" d="M44 47.5s-5.4-3.4-7.1-6.4c-1.3-2.4.1-5.4 3-5.6 1.6-.1 3 .7 4.1 2.1 1.1-1.4 2.5-2.2 4.1-2.1 2.9.2 4.3 3.2 3 5.6-1.7 3-7.1 6.4-7.1 6.4z" fill="#ff84b2" />
             </svg>
           </div>
         </button>
 
-        <!-- 2. interactive warm hug orb -->
         <button class="action-tile glass-panel needs-attention" id="hug-btn" type="button" aria-label="hold or tap for warm hug">
           <div class="hug-orb" aria-hidden="true">
             <svg class="hug-ring" viewBox="0 0 72 72">
-              <circle class="ring-bg" cx="36" cy="36" r="29" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="4" />
-              <circle class="ring-fg" id="hug-ring-fg" cx="36" cy="36" r="29" fill="none" stroke="#ff7aa8" stroke-width="4" stroke-linecap="round" />
+              <circle class="ring-bg" cx="36" cy="36" r="29" fill="none" stroke="rgba(255,255,255,0.52)" stroke-width="4" />
+              <circle class="ring-fg" id="hug-ring-fg" cx="36" cy="36" r="29" fill="none" stroke="#ff82ad" stroke-width="4" stroke-linecap="round" />
             </svg>
             <svg class="hug-heart" viewBox="0 0 40 40">
-              <path d="M20 33s-10.5-6.6-13.8-12.6C3.6 15.5 6.2 9.5 11.8 9.1c3.1-.2 5.9 1.4 8.2 4.1 2.3-2.7 5.1-4.3 8.2-4.1 5.6.4 8.2 6.4 5.6 11.3C30.5 26.4 20 33 20 33z" fill="#ff82ad" stroke="#fff5f8" stroke-width="1.6" />
-              <!-- cute smiling face inside hug heart -->
+              <path d="M20 33s-10.5-6.6-13.8-12.6C3.6 15.5 6.2 9.5 11.8 9.1c3.1-.2 5.9 1.4 8.2 4.1 2.3-2.7 5.1-4.3 8.2-4.1 5.6.4 8.2 6.4 5.6 11.3C30.5 26.4 20 33 20 33z" fill="#ff8ab5" stroke="#ffffff" stroke-width="1.6" />
               <path d="M14.5 19.5c1 1.3 2.5 1.3 3.5 0M22 19.5c1 1.3 2.5 1.3 3.5 0" fill="none" stroke="#fff7fa" stroke-width="1.5" stroke-linecap="round" />
             </svg>
           </div>
         </button>
 
-        <!-- 3. interactive starry wish jar (triggers shooting stars + honeybee dance) -->
-        <button class="action-tile glass-panel" id="wish-btn" type="button" aria-label="shake starry wish jar">
+        <button class="action-tile glass-panel" id="wish-btn" type="button" aria-label="shake wish jar">
           <div class="wish-jar-scene" aria-hidden="true">
             <svg class="wish-jar-svg" viewBox="0 0 72 68">
-              <!-- cork lid -->
-              <rect class="jar-cork" x="26" y="10" width="20" height="8" rx="3" fill="#ffcf9e" stroke="#fff6ea" stroke-width="1.5" />
-              <!-- glass jar rim & body -->
-              <rect x="22" y="17" width="28" height="6" rx="3" fill="#fff5fa" opacity="0.9" />
-              <rect x="16" y="22" width="40" height="38" rx="14" fill="rgba(255, 245, 250, 0.65)" stroke="#ffffff" stroke-width="2" />
-              <!-- glowing stars inside jar -->
-              <path class="jar-star js1" d="M29 33l1.7 3.6 3.9.5-2.9 2.7.7 3.9-3.4-1.9-3.4 1.9.7-3.9-2.9-2.7 3.9-.5z" fill="#ffe188" />
-              <path class="jar-star js2" d="M44 41l1.4 3 3.2.4-2.4 2.2.6 3.2-2.8-1.5-2.8 1.5.6-3.2-2.4-2.2 3.2-.4z" fill="#ff9cc2" />
-              <circle class="jar-star js3" cx="35" cy="51" r="2.6" fill="#fff5bf" />
+              <rect class="jar-cork" x="26" y="10" width="20" height="8" rx="3" fill="#ffd1a4" stroke="#fff6ea" stroke-width="1.5" />
+              <rect x="22" y="17" width="28" height="6" rx="3" fill="#ffffff" opacity="0.92" />
+              <rect x="16" y="22" width="40" height="38" rx="14" fill="rgba(255, 255, 255, 0.65)" stroke="#ffffff" stroke-width="2" />
+              <path class="jar-star js1" d="M29 33l1.7 3.6 3.9.5-2.9 2.7.7 3.9-3.4-1.9-3.4 1.9.7-3.9-2.9-2.7 3.9-.5z" fill="#ffe17d" />
+              <path class="jar-star js2" d="M44 41l1.4 3 3.2.4-2.4 2.2.6 3.2-2.8-1.5-2.8 1.5.6-3.2-2.4-2.2 3.2-.4z" fill="#7ec4ff" />
+              <circle class="jar-star js3" cx="35" cy="51" r="2.6" fill="#ff9cc2" />
             </svg>
           </div>
         </button>
