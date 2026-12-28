@@ -1,439 +1,126 @@
 <!doctype html>
-<html lang="en" data-mood="dawn">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#cfe9d6" />
-  <title>goodnightt · mt. pangradinan</title>
+  <meta name="theme-color" content="#080d18" />
+  <title>remember me, would ya?</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- lightweight static ambient gradient glow (no heavy animated blurs) -->
-  <div class="ambient-glow" aria-hidden="true"></div>
+  <!-- nocturnal deepest-blue base & slow lovely-pink horizon fade (act 3) -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sky-stars"></div>
+    <div class="pink-horizon" id="pink-horizon"></div>
+  </div>
 
-  <!-- warm hug aura overlay -->
-  <div class="hug-aura" id="hug-aura" aria-hidden="true"></div>
-
-  <main class="phone-shell">
-    <!-- 1. frosted pastel sage music player + synced glowing lyrics -->
-    <section class="player-card glass-panel" id="player-card" aria-label="music player">
-      <div class="player-topbar">
-        <div class="spotify-badge" aria-hidden="true">
-          <svg class="spotify-waves" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="10.5" fill="currentColor" opacity="0.16" />
-            <path d="M7.2 10.1c3.2-.9 6.8-.7 9.6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" />
-            <path d="M8.1 13c2.5-.7 5.4-.5 7.7.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" />
-            <path d="M9.1 15.7c1.8-.4 3.9-.3 5.5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none" />
-          </svg>
-          <span class="live-dot"></span>
+  <main class="cinema-shell" id="cinema-shell" data-step="0">
+    <!-- 1. whisper-minimal music bar -->
+    <header class="whisper-player" id="player-card" aria-label="music player">
+      <div class="player-row">
+        <div class="cover-frame">
+          <img src="assets/butterfly-cover.jpg" alt="remember me, would ya? cover" />
         </div>
 
-        <div class="equalizer" id="equalizer" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-      </div>
-
-      <div class="track-row">
-        <div class="cover-wrap">
-          <div class="vinyl-disc" aria-hidden="true">
-            <div class="vinyl-grooves"></div>
-            <div class="vinyl-center"></div>
-          </div>
-          <img class="album-cover" src="assets/about-cover.jpg" alt="about you by the 1975 cover" />
+        <div class="track-info">
+          <h1 class="track-title">remember me, would ya?</h1>
+          <p class="track-artist">yass</p>
         </div>
 
-        <div class="track-meta">
-          <h1 class="track-title">about you</h1>
-          <p class="track-artist">the 1975</p>
-        </div>
+        <span class="time-readout" id="time-readout">0:00 / 0:56</span>
 
-        <button class="like-btn" id="like-btn" type="button" aria-label="like song" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path class="heart-path" d="M12 20.4s-6.8-4.3-8.9-8.1C1.4 9.2 3.1 5.4 6.7 5.1c2-.2 3.8.9 5.3 2.7 1.5-1.8 3.3-2.9 5.3-2.7 3.6.3 5.3 4.1 3.6 7.2-2.1 3.8-8.9 8.1-8.9 8.1z" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- synced blurred-to-glowing lyrics well -->
-      <div class="lyrics-well" id="lyrics-well" aria-label="synced lyrics">
-        <div class="lyrics-viewport" id="lyrics-viewport">
-          <div class="lyrics-track" id="lyrics-track"></div>
-        </div>
-      </div>
-
-      <div class="progress-wrap">
-        <div class="progress-bar" id="progress-bar" role="slider" tabindex="0" aria-label="song progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="progress-track">
-            <div class="progress-fill" id="progress-fill"></div>
-          </div>
-          <div class="progress-thumb" id="progress-thumb"></div>
-        </div>
-        <div class="time-row">
-          <span id="time-current">0:00</span>
-          <span id="time-total">0:34</span>
-        </div>
-      </div>
-
-      <div class="controls-row">
-        <button class="ctrl-btn ctrl-sm" id="mood-shortcut-btn" type="button" aria-label="toggle camp mood">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8.5 8.5 0 1 0 10 10z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
-          </svg>
-        </button>
-
-        <button class="ctrl-btn" id="prev-btn" type="button" aria-label="restart song">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 6v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-            <path d="M18 6.5L9.5 12 18 17.5V6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
-          </svg>
-        </button>
-
-        <button class="play-btn" id="play-btn" type="button" aria-label="play or pause">
+        <button class="play-orb" id="play-btn" type="button" aria-label="play or pause">
           <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M8.5 6.2c0-.9 1-1.5 1.8-1l9.2 5.8c.7.4.7 1.5 0 2l-9.2 5.8c-.8.5-1.8-.1-1.8-1V6.2z" fill="currentColor" />
+            <path d="M9 6.8c0-.8.9-1.3 1.6-.9l8.2 5.2c.6.4.6 1.4 0 1.8l-8.2 5.2c-.7.4-1.6-.1-1.6-.9V6.8z" fill="currentColor" />
           </svg>
           <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="7" y="5.5" width="3.6" height="13" rx="1.6" fill="currentColor" />
-            <rect x="13.4" y="5.5" width="3.6" height="13" rx="1.6" fill="currentColor" />
+            <rect x="7.5" y="6" width="3" height="12" rx="1.4" fill="currentColor" />
+            <rect x="13.5" y="6" width="3" height="12" rx="1.4" fill="currentColor" />
           </svg>
-        </button>
-
-        <button class="ctrl-btn" id="next-btn" type="button" aria-label="light up tent">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M18 6v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-            <path d="M6 6.5L14.5 12 6 17.5V6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
-          </svg>
-        </button>
-
-        <button class="ctrl-btn ctrl-sm is-active" id="repeat-btn" type="button" aria-label="toggle repeat" aria-pressed="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M17 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M3 11V9a4 4 0 0 1 4-4h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
-            <path d="M7 22l-4-4 4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M21 13v2a4 4 0 0 1-4 4H3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
-          </svg>
-          <span class="active-dot"></span>
         </button>
       </div>
 
-      <audio id="bg-audio" src="assets/about-you.m4a" preload="metadata" loop></audio>
+      <div class="hairline-progress" id="progress-bar" role="slider" tabindex="0" aria-label="song progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="hairline-fill" id="progress-fill"></div>
+      </div>
+
+      <audio id="bg-audio" src="assets/remember-me.mp3" preload="metadata" loop></audio>
+    </header>
+
+    <!-- 2. interactive nocturnal memory vignette (photo 2 + ghostly butterfly) -->
+    <section class="memory-stage" id="memory-stage" aria-label="memory stage">
+      <button class="stage-trigger" id="stage-trigger" type="button" aria-label="reveal next memory">
+        <!-- atmospheric twilight meadow + glowing silhouette photo -->
+        <div class="memory-photo-wrap">
+          <img class="memory-photo" src="assets/memory-photo.jpg" alt="sitting beside a glowing silhouette in a blue twilight meadow" />
+          <div class="photo-vignette" aria-hidden="true"></div>
+          <span class="silhouette-pulse" aria-hidden="true"></span>
+        </div>
+
+        <!-- delicate ghostly white butterfly SVG (echoes song cover) -->
+        <div class="ghost-butterfly" aria-hidden="true">
+          <span class="butterfly-halo"></span>
+          <svg class="butterfly-svg" viewBox="0 0 96 84">
+            <defs>
+              <radialGradient id="wingSoft" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+                <stop offset="70%" stop-color="#e2ecff" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#c6d8ff" stop-opacity="0.18" />
+              </radialGradient>
+            </defs>
+            <g class="wing-left">
+              <path d="M47 44 C34 18, 12 18, 14 38 C16 52, 32 52, 47 46 Z" fill="url(#wingSoft)" />
+              <path d="M47 47 C36 50, 22 66, 31 71 C40 74, 45 58, 47 48 Z" fill="url(#wingSoft)" opacity="0.85" />
+            </g>
+            <g class="wing-right">
+              <path d="M49 44 C62 18, 84 18, 82 38 C80 52, 64 52, 49 46 Z" fill="url(#wingSoft)" />
+              <path d="M49 47 C60 50, 74 66, 65 71 C56 74, 51 58, 49 48 Z" fill="url(#wingSoft)" opacity="0.85" />
+            </g>
+            <ellipse cx="48" cy="48" rx="1.6" ry="11" fill="#edf3ff" opacity="0.9" />
+            <path d="M47 37 Q43 29 39 27 M49 37 Q53 29 57 27" fill="none" stroke="#dce7ff" stroke-width="0.9" stroke-linecap="round" opacity="0.75" />
+          </svg>
+        </div>
+
+        <!-- step 2->3 fragile blue-to-pink glowing ember -->
+        <span class="finale-ember" aria-hidden="true">
+          <svg viewBox="0 0 36 36">
+            <defs>
+              <linearGradient id="bluePinkHeart" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#87b4ff" />
+                <stop offset="100%" stop-color="#f2a6c4" />
+              </linearGradient>
+            </defs>
+            <path d="M18 29s-8.8-5.5-11.6-10.5C4.2 14.3 6.4 9.3 11.1 9c2.6-.2 5 1.1 6.9 3.4 1.9-2.3 4.3-3.6 6.9-3.4 4.7.3 6.9 5.3 4.7 9.5C26.8 23.5 18 29 18 29z" fill="url(#bluePinkHeart)" />
+          </svg>
+        </span>
+      </button>
     </section>
 
-    <!-- 2. mt. pangradinan pastel green campsite stage (zero canvas, pure crisp svg) -->
-    <section class="camp-stage glass-panel" id="camp-stage" aria-label="mt. pangradinan pastel campsite">
-      <div class="peak-badge" id="peak-badge">mt. pangradinan · 1.236 mdpl</div>
+    <!-- 3. only 3 quiet sentences appearing slowly one by one -->
+    <section class="lines-stage" aria-label="closing words" aria-live="polite">
+      <p class="whisper-line line-1" id="line-1">thanks for exist in my life</p>
+      <p class="whisper-line line-2" id="line-2">thanks for everything</p>
+      <p class="whisper-line line-3" id="line-3">from my deepest blue, to the most lovely pink i've ever seen, goodnight- love u so muchh.</p>
+    </section>
 
-      <svg class="scene-svg" viewBox="0 0 380 232" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="skyDawn" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#e9f6ed" />
-            <stop offset="55%" stop-color="#cfead8" />
-            <stop offset="100%" stop-color="#b5dfc4" />
-          </linearGradient>
-          <linearGradient id="skyNight" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#112722" />
-            <stop offset="60%" stop-color="#1d3c34" />
-            <stop offset="100%" stop-color="#2a5246" />
-          </linearGradient>
-          <radialGradient id="sunHalo" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.95" />
-            <stop offset="55%" stop-color="#ffe7a8" stop-opacity="0.38" />
-            <stop offset="100%" stop-color="#d2ead8" stop-opacity="0" />
-          </radialGradient>
-          <radialGradient id="fireGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#ffdfa0" stop-opacity="0.82" />
-            <stop offset="50%" stop-color="#ffb57d" stop-opacity="0.3" />
-            <stop offset="100%" stop-color="#ffb57d" stop-opacity="0" />
-          </radialGradient>
-          <linearGradient id="mtnFar" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#9ccbb0" />
-            <stop offset="100%" stop-color="#84ba9c" />
-          </linearGradient>
-          <linearGradient id="mtnMid" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#7eb998" />
-            <stop offset="100%" stop-color="#68a383" />
-          </linearGradient>
-          <linearGradient id="mtnNear" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#64a382" />
-            <stop offset="100%" stop-color="#4e8c6c" />
-          </linearGradient>
-          <linearGradient id="mtnFarNight" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#285046" />
-            <stop offset="100%" stop-color="#1e3e36" />
-          </linearGradient>
-          <linearGradient id="mtnMidNight" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#21463c" />
-            <stop offset="100%" stop-color="#17332b" />
-          </linearGradient>
-          <linearGradient id="mtnNearNight" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#1b3b32" />
-            <stop offset="100%" stop-color="#122923" />
-          </linearGradient>
-          <linearGradient id="tentSide" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#f7fbf4" />
-            <stop offset="100%" stop-color="#d2ead8" />
-          </linearGradient>
-        </defs>
+    <!-- minimal 3-dot progress & quiet replay dot -->
+    <footer class="quiet-footer">
+      <div class="step-dots" id="step-dots" aria-hidden="true">
+        <span class="sdot"></span>
+        <span class="sdot"></span>
+        <span class="sdot"></span>
+      </div>
 
-        <!-- sky fill -->
-        <rect class="scene-sky" x="0" y="0" width="380" height="232" />
-
-        <!-- stars (show softly in dawn, brightly in night) -->
-        <g class="scene-stars">
-          <circle class="twinkle t1" cx="38" cy="36" r="1.9" fill="#fff9d9" />
-          <circle class="twinkle t2" cx="92" cy="24" r="1.5" fill="#e8f9ef" />
-          <circle class="twinkle t3" cx="152" cy="40" r="1.8" fill="#fff6cf" />
-          <circle class="twinkle t4" cx="222" cy="28" r="1.6" fill="#e8f9ef" />
-          <circle class="twinkle t5" cx="268" cy="48" r="1.9" fill="#fff9d9" />
-          <circle class="twinkle t2" cx="348" cy="78" r="1.6" fill="#e8f9ef" />
-          <path class="sparkle s1" d="M64 56 Q64 62 58 62 Q64 62 64 68 Q64 62 70 62 Q64 62 64 56Z" fill="#fff7d4" />
-          <path class="sparkle s2" d="M248 64 Q248 69 243 69 Q248 69 248 74 Q248 69 253 69 Q248 69 248 64Z" fill="#fff7d4" />
-        </g>
-
-        <!-- soft sunrise/moon halo behind far peaks -->
-        <circle class="celestial-halo" cx="122" cy="112" r="56" fill="url(#sunHalo)" />
-
-        <!-- drifting soft mist cloud ribbons (css transform only) -->
-        <g class="mist-a">
-          <path d="M20 74h78a14 14 0 0 0 2-27.8A20 20 0 0 0 60 40a16 16 0 0 0-31 9.5A12 12 0 0 0 20 74z" fill="rgba(255, 255, 255, 0.56)" />
-        </g>
-        <g class="mist-b">
-          <path d="M235 90h66a11 11 0 0 0 1-21.8A16 16 0 0 0 268 63a13 13 0 0 0-24 8A10 10 0 0 0 235 90z" fill="rgba(255, 255, 255, 0.42)" />
-        </g>
-
-        <!-- far mountain ridge + gentle summit peak (mt. pangradinan) -->
-        <path class="mtn-far" d="M-10 176 L58 118 L112 142 L182 86 L252 138 L314 108 L390 162 L390 232 L-10 232 Z" />
-        <!-- delicate snow/mist cap highlight on main peak -->
-        <path d="M182 86 L154 110 Q168 114 176 106 Q184 115 196 108 Q203 114 212 110 Z" fill="rgba(255, 255, 255, 0.46)" />
-
-        <!-- tiny summit waving flag at mt. pangradinan peak -->
-        <g class="summit-flag">
-          <line x1="182" y1="86" x2="182" y2="68" stroke="#fff7e2" stroke-width="2" stroke-linecap="round" />
-          <path class="flag-cloth" d="M182 69 L197 73.5 L182 78 Z" fill="#ffb3c6" stroke="#fff7fa" stroke-width="1" stroke-linejoin="round" />
-        </g>
-
-        <!-- soft valley mist layer -->
-        <path class="valley-mist" d="M-20 156 Q80 138 190 154 T400 146 L400 190 L-20 190 Z" fill="rgba(255, 255, 255, 0.24)" />
-
-        <!-- mid mountain hills -->
-        <path class="mtn-mid" d="M-10 194 Q75 136 168 168 T390 152 L390 232 L-10 232 Z" />
-
-        <!-- swaying pastel pine trees on mid ridge -->
-        <g class="pine pine-1">
-          <rect x="40" y="156" width="4" height="12" rx="1.5" fill="#6b5e50" />
-          <path d="M42 122 L28 158 L56 158 Z" fill="#5b9b7b" />
-          <path d="M42 114 L31 140 L53 140 Z" fill="#6caf8d" />
-        </g>
-        <g class="pine pine-2">
-          <rect x="64" y="162" width="3.5" height="10" rx="1.5" fill="#6b5e50" />
-          <path d="M65.8 134 L55 163 L76.6 163 Z" fill="#4f8e6f" />
-          <path d="M65.8 126 L57 148 L74.6 148 Z" fill="#61a583" />
-        </g>
-        <g class="pine pine-3">
-          <rect x="316" y="150" width="4.2" height="12" rx="1.5" fill="#6b5e50" />
-          <path d="M318 118 L304 152 L332 152 Z" fill="#5b9b7b" />
-          <path d="M318 110 L307 135 L329 135 Z" fill="#6caf8d" />
-        </g>
-        <g class="pine pine-4">
-          <rect x="342" y="158" width="3.8" height="11" rx="1.5" fill="#6b5e50" />
-          <path d="M344 128 L332 159 L356 159 Z" fill="#4f8e6f" />
-          <path d="M344 120 L335 144 L353 144 Z" fill="#61a583" />
-        </g>
-
-        <!-- foreground campsite hill -->
-        <path class="mtn-near" d="M-10 202 Q105 170 218 188 T390 184 L390 232 L-10 232 Z" />
-
-        <!-- cute tiny edelweiss / wildflowers -->
-        <g class="wildflowers">
-          <circle cx="30" cy="202" r="2.8" fill="#ffffff" />
-          <circle cx="30" cy="202" r="1.2" fill="#ffe17d" />
-          <circle cx="52" cy="208" r="2.4" fill="#ffe4ee" />
-          <circle cx="52" cy="208" r="1" fill="#ffe17d" />
-          <circle cx="348" cy="202" r="2.6" fill="#ffffff" />
-          <circle cx="348" cy="202" r="1.1" fill="#ffe17d" />
-          <circle cx="328" cy="212" r="2.2" fill="#ffe4ee" />
-          <circle cx="328" cy="212" r="0.9" fill="#ffe17d" />
-        </g>
-
-        <!-- glowing campfire radial aura -->
-        <circle class="fire-halo" cx="218" cy="198" r="34" fill="url(#fireGlow)" />
-
-        <!-- camp tent group -->
-        <g class="camp-tent" id="tent-group">
-          <ellipse cx="122" cy="196" rx="46" ry="7" fill="#2c5944" opacity="0.28" />
-          <!-- tent outer shell -->
-          <path d="M122 132 L78 195 L166 195 Z" fill="url(#tentSide)" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" />
-          <!-- soft sage stripe -->
-          <path d="M122 132 L106 195 L138 195 Z" fill="#a9d9b8" opacity="0.45" />
-          <!-- warm glowing tent doorway -->
-          <path class="tent-door" d="M122 152 L105 195 L139 195 Z" fill="#ffe7ad" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round" />
-          <line x1="122" y1="152" x2="122" y2="195" stroke="#c89e6d" stroke-width="1.4" opacity="0.55" />
-          <!-- tiny fairy flag on tent top -->
-          <circle cx="122" cy="131" r="2.6" fill="#ffe08f" />
-        </g>
-
-        <!-- cozy campfire & logs -->
-        <g class="campfire-group" id="fire-group">
-          <rect x="205" y="196" width="26" height="5" rx="2.5" transform="rotate(-12 218 198)" fill="#8c6852" />
-          <rect x="205" y="196" width="26" height="5" rx="2.5" transform="rotate(12 218 198)" fill="#785744" />
-          <g class="flame-outer">
-            <path d="M218 175c6 8 9 13 9 18a9 9 0 0 1-18 0c0-5 3-10 9-18z" fill="#ffad70" />
-          </g>
-          <g class="flame-inner">
-            <path d="M218 183c3.5 5 5 8 5 11a5 5 0 0 1-10 0c0-3 1.5-6 5-11z" fill="#fff0ad" />
-          </g>
-          <!-- 3 subtle css-only rising embers -->
-          <circle class="ember e1" cx="215" cy="176" r="1.6" fill="#fff0ad" />
-          <circle class="ember e2" cx="222" cy="172" r="1.3" fill="#ffc48f" />
-          <circle class="ember e3" cx="218" cy="170" r="1.2" fill="#fff5c9" />
-        </g>
-
-        <!-- tiny warm camp mug with gentle steam beside hikers -->
-        <g class="camp-mug">
-          <rect x="242" y="191" width="11" height="10" rx="2.5" fill="#fff7ee" stroke="#d9ece0" stroke-width="1" />
-          <path d="M253 193.5h2.5a2 2 0 0 1 0 4.5H253" fill="none" stroke="#fff7ee" stroke-width="1.6" stroke-linecap="round" />
-          <path class="steam st1" d="M245.5 188c-1.5-2.5 1.5-4.5 0-7" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" opacity="0.7" />
-          <path class="steam st2" d="M249.5 187c1.5-2.5-1.5-4.5 0-7" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" opacity="0.6" />
-        </g>
-
-        <!-- cute wooden trail sign post on left -->
-        <g class="trail-sign" id="trail-sign">
-          <rect x="64" y="176" width="4" height="22" rx="1.5" fill="#8b6b56" />
-          <path d="M48 179h30l5 4.5-5 4.5H48z" fill="#e9d2b5" stroke="#fff6ea" stroke-width="1" />
-          <line x1="54" y1="183.5" x2="72" y2="183.5" stroke="#9d7b63" stroke-width="1.5" stroke-linecap="round" />
-        </g>
-
-        <!-- cute chubby hiker mochi pal wearing knit beanie & scarf -->
-        <g class="hiker-duo" id="hiker-duo">
-          <ellipse cx="282" cy="204" rx="26" ry="5" fill="#2c5944" opacity="0.26" />
-          <g class="hiker-body">
-            <!-- round cozy body -->
-            <path d="M262 192c0-15 8-26 20-26s20 11 20 26c0 9-7 13-20 13s-20-4-20-13z" fill="#fffaf2" stroke="#ffffff" stroke-width="1.6" />
-            <!-- pastel sage scarf -->
-            <path d="M265 183c8 4 26 4 34 0" fill="none" stroke="#8fd1a6" stroke-width="6.5" stroke-linecap="round" />
-            <path d="M292 185l3 10" stroke="#7bc294" stroke-width="4.5" stroke-linecap="round" />
-            <!-- cute knit beanie -->
-            <path d="M264 170c2-11 10-16 18-16s16 5 18 16z" fill="#ffb8cb" stroke="#fff4f7" stroke-width="1.4" />
-            <rect x="262" y="167" width="40" height="6.5" rx="3.2" fill="#ff9fb9" />
-            <circle cx="282" cy="151" r="4.5" fill="#fff7fa" />
-            <!-- sleepy vs happy eyes -->
-            <g class="eyes-sleepy">
-              <path d="M273 177.5c1.8 2 4.2 2 6 0" fill="none" stroke="#42594e" stroke-width="1.9" stroke-linecap="round" />
-              <path d="M286 177.5c1.8 2 4.2 2 6 0" fill="none" stroke="#42594e" stroke-width="1.9" stroke-linecap="round" />
-            </g>
-            <g class="eyes-happy">
-              <path d="M273 179c1.8-2.8 4.2-2.8 6 0" fill="none" stroke="#42594e" stroke-width="2" stroke-linecap="round" />
-              <path d="M286 179c1.8-2.8 4.2-2.8 6 0" fill="none" stroke="#42594e" stroke-width="2" stroke-linecap="round" />
-            </g>
-            <ellipse cx="270" cy="181" rx="3.2" ry="1.8" fill="#ff9cb8" opacity="0.72" />
-            <ellipse cx="294" cy="181" rx="3.2" ry="1.8" fill="#ff9cb8" opacity="0.72" />
-            <path d="M280 180.5c1.2 1.3 2.8 1.2 2.8-.2 0 1.4 1.6 1.5 2.8.2" fill="none" stroke="#42594e" stroke-width="1.4" stroke-linecap="round" />
-          </g>
-          <!-- lightweight css-only pop heart on boop -->
-          <path class="boop-heart" d="M282 142s-4.6-2.9-6-5.5c-1.1-2.1.1-4.6 2.5-4.8 1.4-.1 2.5.6 3.5 1.8.9-1.2 2.1-1.9 3.5-1.8 2.4.2 3.6 2.7 2.5 4.8-1.4 2.6-6 5.5-6 5.5z" fill="#ff8db5" />
-        </g>
-      </svg>
-
-      <!-- interactive transparent hit areas over SVG elements -->
-      <button class="moon-cord-btn" id="moon-btn" type="button" aria-label="toggle campfire night mode">
-        <span class="cord-line" aria-hidden="true"></span>
-        <svg class="moon-svg" viewBox="0 0 80 80" aria-hidden="true">
-          <path d="M50 10a25 25 0 1 0 17 43A20.5 20.5 0 0 1 50 10z" fill="#fff6cf" stroke="#fffdf0" stroke-width="1.8" stroke-linejoin="round" />
-          <path d="M30 39c1.8 2 4.8 2 6.6 0" fill="none" stroke="#5d634a" stroke-width="1.8" stroke-linecap="round" />
-          <ellipse cx="38" cy="44" rx="2.8" ry="1.6" fill="#ffa3bf" opacity="0.72" />
+      <button class="replay-btn" id="replay-btn" type="button" aria-label="replay story">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M4 4.5v4.2h4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </button>
-
-      <button class="hit-btn hit-tent" id="tent-btn" type="button" aria-label="toggle warm tent light"></button>
-      <button class="hit-btn hit-fire" id="fire-btn" type="button" aria-label="stoke campfire"></button>
-      <button class="hit-btn hit-hiker" id="hiker-btn" type="button" aria-label="boop sleepy hiker"></button>
-      <button class="hit-btn hit-sign" id="peak-btn" type="button" aria-label="mt. pangradinan trail sign"></button>
-    </section>
-
-    <!-- 3. sweet lowercase goodnight + hike notes & pure-animation dock -->
-    <section class="notes-area" aria-label="goodnight and hike notes">
-      <article class="note-card glass-panel is-revealed" id="note-1">
-        <span class="note-badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M3 18l6.2-9.5L13 14l2.8-4L21 18H3z" fill="#63b587" stroke="#e9f7ee" stroke-width="1.2" stroke-linejoin="round" />
-          </svg>
-        </span>
-        <p class="note-text">goodnightt, safe hike besok di mt. pangradinan yaa :3</p>
-      </article>
-
-      <article class="note-card glass-panel is-hidden" id="note-2" aria-live="polite">
-        <span class="note-badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 20s-6.5-4.1-8.5-7.7C1.9 9.4 3.5 5.8 6.9 5.5c1.9-.2 3.6.9 5.1 2.6 1.5-1.7 3.2-2.8 5.1-2.6 3.4.3 5 3.9 3.4 6.8C18.5 15.9 12 20 12 20z" fill="#ff8db5" />
-          </svg>
-        </span>
-        <div class="note-lines">
-          <p class="note-text">jangan lupa minum air &amp; hati-hati di jalan yaa</p>
-          <p class="note-text">pulang bawa cerita seru dari puncak</p>
-        </div>
-      </article>
-
-      <article class="note-card glass-panel is-hidden" id="note-3" aria-live="polite">
-        <span class="note-badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 2.5l2.3 5.2 5.7.7-4.2 3.9 1.1 5.6L12 15l-4.9 2.9 1.1-5.6L4 8.4l5.7-.7z" fill="#ffd97d" />
-          </svg>
-        </span>
-        <p class="note-text">tidurr yang nyenyak, proud of u always &lt;3</p>
-      </article>
-
-      <!-- 3 pure-animation interactive SVG buttons (zero text, zero lag) -->
-      <div class="actions-dock" id="actions-dock">
-        <button class="action-tile glass-panel needs-attention" id="envelope-btn" type="button" aria-label="open hike note">
-          <div class="envelope-scene" aria-hidden="true">
-            <svg class="envelope-svg" viewBox="0 0 88 68">
-              <rect x="8" y="18" width="72" height="44" rx="10" fill="#ebf7ee" stroke="#ffffff" stroke-width="2" />
-              <g class="letter-slip">
-                <rect x="16" y="10" width="56" height="36" rx="7" fill="#ffffff" stroke="#b6dec3" stroke-width="1.6" />
-                <path d="M27 22h34M31 29h26" stroke="#85c49a" stroke-width="2.4" stroke-linecap="round" />
-                <circle cx="58" cy="18" r="3" fill="#ffe184" />
-              </g>
-              <path d="M8 24l36 22 36-22v30a9 9 0 0 1-9 9H17a9 9 0 0 1-9-9V24z" fill="#cde8d5" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" />
-              <path class="env-flap" d="M8 23c0-3 2.5-5 5.5-5h61c3 0 5.5 2 5.5 5L44 45 8 23z" fill="#badec5" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" />
-              <path class="env-seal" d="M44 47.5s-5.4-3.4-7.1-6.4c-1.3-2.4.1-5.4 3-5.6 1.6-.1 3 .7 4.1 2.1 1.1-1.4 2.5-2.2 4.1-2.1 2.9.2 4.3 3.2 3 5.6-1.7 3-7.1 6.4-7.1 6.4z" fill="#ff8db5" />
-            </svg>
-          </div>
-        </button>
-
-        <button class="action-tile glass-panel needs-attention" id="hug-btn" type="button" aria-label="hold or tap for warm hug">
-          <div class="hug-orb" aria-hidden="true">
-            <svg class="hug-ring" viewBox="0 0 72 72">
-              <circle class="ring-bg" cx="36" cy="36" r="29" fill="none" stroke="rgba(255,255,255,0.52)" stroke-width="4" />
-              <circle class="ring-fg" id="hug-ring-fg" cx="36" cy="36" r="29" fill="none" stroke="#ff8db5" stroke-width="4" stroke-linecap="round" />
-            </svg>
-            <svg class="hug-heart" viewBox="0 0 40 40">
-              <path d="M20 33s-10.5-6.6-13.8-12.6C3.6 15.5 6.2 9.5 11.8 9.1c3.1-.2 5.9 1.4 8.2 4.1 2.3-2.7 5.1-4.3 8.2-4.1 5.6.4 8.2 6.4 5.6 11.3C30.5 26.4 20 33 20 33z" fill="#ff8db5" stroke="#ffffff" stroke-width="1.6" />
-              <path d="M14.5 19.5c1 1.3 2.5 1.3 3.5 0M22 19.5c1 1.3 2.5 1.3 3.5 0" fill="none" stroke="#fff7fa" stroke-width="1.5" stroke-linecap="round" />
-            </svg>
-          </div>
-        </button>
-
-        <button class="action-tile glass-panel" id="compass-btn" type="button" aria-label="spin trail compass">
-          <div class="compass-scene" aria-hidden="true">
-            <svg class="compass-svg" viewBox="0 0 64 64">
-              <circle cx="32" cy="32" r="24" fill="#edf8f0" stroke="#ffffff" stroke-width="2.4" />
-              <circle cx="32" cy="32" r="19" fill="none" stroke="#96ccaa" stroke-width="1.4" stroke-dasharray="3 3" />
-              <g class="compass-needle">
-                <path d="M32 14L37 32L32 30L27 32Z" fill="#ff85ad" />
-                <path d="M32 50L37 32L32 34L27 32Z" fill="#63ad83" />
-              </g>
-              <circle cx="32" cy="32" r="3.4" fill="#ffe184" stroke="#ffffff" stroke-width="1.4" />
-            </svg>
-          </div>
-        </button>
-      </div>
-    </section>
+    </footer>
   </main>
 
   <script src="app.js"></script>
